@@ -1,12 +1,11 @@
 
-<!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head link rel="manifest" href="./manifest.json">
-
+    <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>العشري سباك محترف | إدارة الأعمال والفواتير
-    </title> <!-- Favicon using uploaded logo -->
+  <title>Elashry Plumbing</title>
+    <link rel="manifest" href="/elashry-plumbing-pwa/manifest.json">
+ 
     <link rel="icon" type="image/png" href="1000329095.png">
     <!-- Google Font: Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -622,7 +621,4 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
-  }
-</script>
-
+    }
