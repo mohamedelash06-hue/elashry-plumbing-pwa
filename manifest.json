@@ -1,15 +1,13 @@
 {
-  "id": "/elashry-plumbing-pwa/",
-  "name": "العشري للسباكه",
+  "name": "العشري سباك محترف"
   "short_name": "العشري",
-  "description": "إدارة المواعيد والفواتير والسجل لخدمات العشري للسباكة - يعمل محلياً",
   "start_url": "/elashry-plumbing-pwa/",
   "scope": "/elashry-plumbing-pwa/",
   "display": "standalone",
-  "orientation": "any",
+  "background_color": "#0b1f3a",
+  "theme_color": "#0b1f3a",
   "dir": "rtl",
-  "background_color": "#5662b0",
-  "theme_color": "#5c7d58",
+  "lang": "ar",
   "icons": [
     {
       "src": "/elashry-plumbing-pwa/launchericon-48x48.png",
@@ -43,4 +41,5 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-
+  ]
+}
