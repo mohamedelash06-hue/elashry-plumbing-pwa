@@ -1,13 +1,47 @@
 {
-  "background_color": "#5662b0",
-  "dir": "ltr",
-  "display": "standalone",
+  "id": "/elashry-plumbing-pwa/",
   "name": "العشري للسباكه",
-  "orientation": "any",
-  "scope": "/",
   "short_name": "العشري",
-  "start_url": "/",
-  "theme_color": "#5c7d58",
   "description": "إدارة المواعيد والفواتير والسجل لخدمات العشري للسباكة - يعمل محلياً",
-  "id": "/elashry-plumbing-pwa/"
+  "start_url": "/elashry-plumbing-pwa/",
+  "scope": "/elashry-plumbing-pwa/",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "rtl",
+  "background_color": "#5662b0",
+  "theme_color": "#5c7d58",
+  "icons": [
+    {
+      "src": "/elashry-plumbing-pwa/launchericon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/elashry-plumbing-pwa/launchericon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png"
+    },
+    {
+      "src": "/elashry-plumbing-pwa/launchericon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/elashry-plumbing-pwa/launchericon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "/elashry-plumbing-pwa/launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/elashry-plumbing-pwa/launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
