@@ -218,9 +218,9 @@
               <div class="sum-row s-r"><span>المتبقي</span><strong id="laborDue">0</strong></div>
             </div>
             <div class="actions-3">
-              <button type="button" class="btn btn-warn" onclick="clearDraft()">✖️ إلغاء</button>
-              <button type="button" class="btn btn-green" onclick="saveInvoice('مصنعية')">💾 حفظ</button>
-              <button type="button" class="btn btn-blue" onclick="printInvoice()">🖨️ طباعة</button>
+              <button type="button" class="btn btn-warn" id="clearDraftLaborBtn">✖️ إلغاء</button>
+              <button type="button" class="btn btn-green" id="saveLaborBtn">💾 حفظ</button>
+              <button type="button" class="btn btn-blue" id="printLaborBtn">🖨️ طباعة</button>
             </div>
           </div>
         </div>
@@ -255,9 +255,9 @@
               <div class="sum-row s-r"><span>المتبقي</span><strong id="matDue">0</strong></div>
             </div>
             <div class="actions-3">
-              <button type="button" class="btn btn-warn" onclick="clearDraft()">✖️ إلغاء</button>
-              <button type="button" class="btn btn-green" onclick="saveInvoice('خامات')">💾 حفظ</button>
-              <button type="button" class="btn btn-blue" onclick="printInvoice()">🖨️ طباعة</button>
+              <button type="button" class="btn btn-warn" id="clearDraftMatBtn">✖️ إلغاء</button>
+              <button type="button" class="btn btn-green" id="saveMatBtn">💾 حفظ</button>
+              <button type="button" class="btn btn-blue" id="printMatBtn">🖨️ طباعة</button>
             </div>
           </div>
         </div>
@@ -271,7 +271,7 @@
               <div><label>اسم النشاط</label><input id="bizName" /></div>
               <div><label>رقم الهاتف</label><input id="bizPhone" type="tel" /></div>
             </div>
-            <button type="button" class="btn btn-green" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+            <button type="button" class="btn btn-green" id="saveSettingsBtn">💾 حفظ الإعدادات</button>
 
             <div class="tbl-wrap" style="margin-top:12px">
               <table><thead><tr><th>م</th><th>النوع</th><th>العميل</th><th>التاريخ</th><th>الإجمالي</th><th>المتبقي</th><th>طباعة</th></tr></thead><tbody id="histBody"></tbody></table>
@@ -282,9 +282,9 @@
               <div><label>السعر</label><input id="catPrice" type="number" step="0.25" min="0" /></div>
             </div>
             <div class="actions-3">
-              <button type="button" class="btn btn-blue" onclick="addCatalog()">+ إضافة</button>
-              <button type="button" class="btn btn-warn" onclick="resetCatalog()">🔄 إيجيك 2026</button>
-              <button type="button" class="btn btn-red" onclick="clearHistory()">🗑️ مسح السجل</button>
+              <button type="button" class="btn btn-blue" id="addCatalogBtn">+ إضافة</button>
+              <button type="button" class="btn btn-warn" id="resetCatalogBtn">🔄 إيجيك 2026</button>
+              <button type="button" class="btn btn-red" id="clearHistoryBtn">🗑️ مسح السجل</button>
             </div>
             <div class="tbl-wrap" style="margin-top:10px;max-height:240px;overflow-y:auto">
               <table><thead><tr><th>الصنف</th><th>السعر</th><th>حذف</th></tr></thead><tbody id="catBody"></tbody></table>
@@ -298,242 +298,390 @@
   <div id="printArea"></div>
 
   <script>
-    const DB_KEY = 'elashry_plumbing_egic_2026_v5';
+    (function () {
+      const DB_KEY = 'elashry_plumbing_egic_2026_v6';
 
-    const defaultLaborCatalog = [
-      { name: 'مصنعية تأسيس حمام ومطبخ', price: 3500 },
-      { name: 'مصنعية تركيب سخان مياه', price: 550 },
-      { name: 'مصنعية تركيب خلاط مطبخ / حوض', price: 350 },
-      { name: 'مصنعية تركيب قاعدة تواليت', price: 600 },
-      { name: 'مصنعية تسليك وصيانة صرف', price: 450 },
-      { name: 'مصنعية فك وتركيب بانيو / كابينة', price: 800 },
-      { name: 'مصنعية تركيب موتور مياه / بالوعة', price: 500 }
-    ];
+      const defaultLaborCatalog = [
+        { name: 'مصنعية تأسيس حمام ومطبخ', price: 3500 },
+        { name: 'مصنعية تركيب سخان مياه', price: 550 },
+        { name: 'مصنعية تركيب خلاط مطبخ / حوض', price: 350 },
+        { name: 'مصنعية تركيب قاعدة تواليت', price: 600 },
+        { name: 'مصنعية تسليك وصيانة صرف', price: 450 },
+        { name: 'مصنعية فك وتركيب بانيو / كابينة', price: 800 },
+        { name: 'مصنعية تركيب موتور مياه / بالوعة', price: 500 }
+      ];
 
-    const defaultCatalog = [
-      { name: 'مواسير 50 مم صرف PP', price: 78.75 },
-      { name: 'مواسير 75 مم صرف PP', price: 111 },
-      { name: 'مواسير 110 مم صرف PP', price: 215.75 },
-      { name: 'مواسير 160 مم صرف PP طول 6 متر', price: 442.5 },
-      { name: 'مواسير 160 مم صرف PP طول 3 متر', price: 442.5 },
-      { name: 'مواسير برتقالي 160*5.5 مم صرف PP طول 3 متر', price: 493.75 },
-      { name: 'مواسير كيسيل 75*2.9 مم', price: 119.75 },
-      { name: 'مواسير كيسيل 110*4.1 مم', price: 240.25 },
-      { name: 'مواسير 32 مم صرف PP', price: 61.75 },
-      { name: 'مواسير 63 مم صرف PP', price: 94.75 },
-      { name: 'مواسير برتقالي 200*6.7 مم صرف PP طول 3 متر', price: 610 },
-      { name: 'مواسير برتقالي 200*6.7 مم صرف PP طول 6 متر', price: 610 },
-      { name: 'مواسير برتقالي 110*5 مم صرف PP طول 3 متر', price: 297.5 },
-      { name: 'مواسير كيسيل 50*2.4 مم PP', price: 89.5 },
-      { name: 'مواسير 110 مم * 2.7 مم كيسيل 6 متر PP', price: 215.75 },
-      { name: 'ياردة 50 مم 75 سم pp', price: 71.25 },
-      { name: 'ياردة 63 مم 50 سم PP', price: 52.25 },
-      { name: 'ياردة 63 مم طول 1 متر PP', price: 100.75 },
-      { name: 'ياردة 75 مم 100 سم pp', price: 115.25 },
-      { name: 'ياردة 110 مم 100 سم pp', price: 234.75 },
-      { name: 'ياردة 110 مم 50 سم pp', price: 123.5 },
-      { name: 'ياردة 75 مم 50 سم pp', price: 59.5 },
-      { name: 'ياردة 50 مم 150 سم pp', price: 118.75 },
-      { name: 'كوع 50 مم 45 PP', price: 37 },
-      { name: 'كوع 75 مم 45 PP', price: 57 },
-      { name: 'كوع 110 مم 45 PP', price: 89.25 },
-      { name: 'كوع 160 مم 45 PP', price: 197.25 },
-      { name: 'كوع 160 مم 45 PP مدفون', price: 239.25 },
-      { name: 'كوع 32 مم 45 PP', price: 27.25 },
-      { name: 'كوع مدفون 200 مم 45 PP', price: 364.5 },
-      { name: 'كوع 63 مم 45 PP', price: 52 },
-      { name: 'كوع مدفون 110 مم 45 PP', price: 120.5 },
-      { name: 'كوع 50 مم 90 PP', price: 35.5 },
-      { name: 'كوع 75 مم 90 PP', price: 72.5 },
-      { name: 'كوع 90 درجة 110 مم P.P', price: 88.75 },
-      { name: 'كوع 160 مم 90 PP', price: 210.25 },
-      { name: 'كوع 160 مم 90 PP مدفون', price: 263.75 },
-      { name: 'كوع بسن داخلي 1.5 بوصة PP', price: 36 },
-      { name: 'كوع 32 مم 87.5 PP', price: 25.25 },
-      { name: 'كوع مدفون 200 مم 87.5 PP', price: 416.75 },
-      { name: 'كوع 63 مم 87.5 PP', price: 55 },
-      { name: 'كوع مدفون 110 مم 90 PP', price: 120.5 },
-      { name: 'كوع بباب 110 مم 90 PP', price: 129.75 },
-      { name: 'كوع بباب كشف 75 مم 87.5 PP', price: 83 },
-      { name: 'كوع بباب 160 مم 90 PP', price: 272.5 },
-      { name: 'كوع 110 مم بباب زاوية 87.5 مدفون', price: 198.75 },
-      { name: 'مواسير لحام 50 مم 4 م PPR SDR11 PN10', price: 189.75 },
-      { name: 'مواسير لحام 63 مم 4 م PPR SDR11 PN10', price: 288.75 },
-      { name: 'مواسير لحام 20 مم 4 م PPR SDR6 PN20', price: 42.25 },
-      { name: 'مواسير لحام 25 مم 4 م PPR SDR6 PN20', price: 70.5 },
-      { name: 'مواسير لحام 20 مم 4 م PPR SDR7.4 PN16', price: 37.75 },
-      { name: 'مواسير لحام 25 مم 4 م PPR SDR7.4 PN16', price: 65 },
-      { name: 'مواسير فايبر أسود 20 مم PPR SDR6 PN20', price: 71 },
-      { name: 'مواسير فايبر أسود 25 مم PPR SDR6 PN20', price: 107.25 },
-      { name: 'كوع لحام 45 درجة 20 مم', price: 29 },
-      { name: 'كوع لحام 45 درجة 25 مم', price: 32.75 },
-      { name: 'كوع لحام 90 20 مم', price: 16.75 },
-      { name: 'كوع لحام 90 25 مم', price: 23.5 },
-      { name: 'تي لحام 20 مم', price: 24.5 },
-      { name: 'تي لحام 25 مم', price: 31.75 },
-      { name: 'جلبة لحام 20 مم', price: 17 },
-      { name: 'جلبة لحام 25 مم', price: 19 },
-      { name: 'كوع بسن داخلي 20*1/2', price: 116.75 },
-      { name: 'كوع بسن داخلي 25*1/2', price: 134.5 },
-      { name: 'محبس دفن 20*3/4', price: 665.75 },
-      { name: 'محبس دفن 25*3/4', price: 685.25 },
-      { name: 'محبس دفن Elite 20*3/4', price: 785 },
-      { name: 'محبس دفن Elite 25*3/4', price: 804.5 }
-    ];
+      const defaultCatalog = [
+        { name: 'مواسير 50 مم صرف PP', price: 78.75 },
+        { name: 'مواسير 75 مم صرف PP', price: 111 },
+        { name: 'مواسير 110 مم صرف PP', price: 215.75 },
+        { name: 'مواسير 160 مم صرف PP طول 6 متر', price: 442.5 },
+        { name: 'مواسير 160 مم صرف PP طول 3 متر', price: 442.5 },
+        { name: 'مواسير برتقالي 160*5.5 مم صرف PP طول 3 متر', price: 493.75 },
+        { name: 'مواسير كيسيل 75*2.9 مم', price: 119.75 },
+        { name: 'مواسير كيسيل 110*4.1 مم', price: 240.25 },
+        { name: 'مواسير 32 مم صرف PP', price: 61.75 },
+        { name: 'مواسير 63 مم صرف PP', price: 94.75 },
+        { name: 'مواسير برتقالي 200*6.7 مم صرف PP طول 3 متر', price: 610 },
+        { name: 'مواسير برتقالي 200*6.7 مم صرف PP طول 6 متر', price: 610 },
+        { name: 'مواسير برتقالي 110*5 مم صرف PP طول 3 متر', price: 297.5 },
+        { name: 'مواسير كيسيل 50*2.4 مم PP', price: 89.5 },
+        { name: 'مواسير 110 مم * 2.7 مم كيسيل 6 متر PP', price: 215.75 },
+        { name: 'ياردة 50 مم 75 سم pp', price: 71.25 },
+        { name: 'ياردة 63 مم 50 سم PP', price: 52.25 },
+        { name: 'ياردة 63 مم طول 1 متر PP', price: 100.75 },
+        { name: 'ياردة 75 مم 100 سم pp', price: 115.25 },
+        { name: 'ياردة 110 مم 100 سم pp', price: 234.75 },
+        { name: 'ياردة 110 مم 50 سم pp', price: 123.5 },
+        { name: 'ياردة 75 مم 50 سم pp', price: 59.5 },
+        { name: 'ياردة 50 مم 150 سم pp', price: 118.75 },
+        { name: 'كوع 50 مم 45 PP', price: 37 },
+        { name: 'كوع 75 مم 45 PP', price: 57 },
+        { name: 'كوع 110 مم 45 PP', price: 89.25 },
+        { name: 'كوع 160 مم 45 PP', price: 197.25 },
+        { name: 'كوع 160 مم 45 PP مدفون', price: 239.25 },
+        { name: 'كوع 32 مم 45 PP', price: 27.25 },
+        { name: 'كوع مدفون 200 مم 45 PP', price: 364.5 },
+        { name: 'كوع 63 مم 45 PP', price: 52 },
+        { name: 'كوع مدفون 110 مم 45 PP', price: 120.5 },
+        { name: 'كوع 50 مم 90 PP', price: 35.5 },
+        { name: 'كوع 75 مم 90 PP', price: 72.5 },
+        { name: 'كوع 90 درجة 110 مم P.P', price: 88.75 },
+        { name: 'كوع 160 مم 90 PP', price: 210.25 },
+        { name: 'كوع 160 مم 90 PP مدفون', price: 263.75 },
+        { name: 'كوع بسن داخلي 1.5 بوصة PP', price: 36 },
+        { name: 'كوع 32 مم 87.5 PP', price: 25.25 },
+        { name: 'كوع مدفون 200 مم 87.5 PP', price: 416.75 },
+        { name: 'كوع 63 مم 87.5 PP', price: 55 },
+        { name: 'كوع مدفون 110 مم 90 PP', price: 120.5 },
+        { name: 'كوع بباب 110 مم 90 PP', price: 129.75 },
+        { name: 'كوع بباب كشف 75 مم 87.5 PP', price: 83 },
+        { name: 'كوع بباب 160 مم 90 PP', price: 272.5 },
+        { name: 'كوع 110 مم بباب زاوية 87.5 مدفون', price: 198.75 },
+        { name: 'مواسير لحام 50 مم 4 م PPR SDR11 PN10', price: 189.75 },
+        { name: 'مواسير لحام 63 مم 4 م PPR SDR11 PN10', price: 288.75 },
+        { name: 'مواسير لحام 20 مم 4 م PPR SDR6 PN20', price: 42.25 },
+        { name: 'مواسير لحام 25 مم 4 م PPR SDR6 PN20', price: 70.5 },
+        { name: 'مواسير لحام 20 مم 4 م PPR SDR7.4 PN16', price: 37.75 },
+        { name: 'مواسير لحام 25 مم 4 م PPR SDR7.4 PN16', price: 65 },
+        { name: 'مواسير فايبر أسود 20 مم PPR SDR6 PN20', price: 71 },
+        { name: 'مواسير فايبر أسود 25 مم PPR SDR6 PN20', price: 107.25 },
+        { name: 'كوع لحام 45 درجة 20 مم', price: 29 },
+        { name: 'كوع لحام 45 درجة 25 مم', price: 32.75 },
+        { name: 'كوع لحام 90 20 مم', price: 16.75 },
+        { name: 'كوع لحام 90 25 مم', price: 23.5 },
+        { name: 'تي لحام 20 مم', price: 24.5 },
+        { name: 'تي لحام 25 مم', price: 31.75 },
+        { name: 'جلبة لحام 20 مم', price: 17 },
+        { name: 'جلبة لحام 25 مم', price: 19 },
+        { name: 'كوع بسن داخلي 20*1/2', price: 116.75 },
+        { name: 'كوع بسن داخلي 25*1/2', price: 134.5 },
+        { name: 'محبس دفن 20*3/4', price: 665.75 },
+        { name: 'محبس دفن 25*3/4', price: 685.25 },
+        { name: 'محبس دفن Elite 20*3/4', price: 785 },
+        { name: 'محبس دفن Elite 25*3/4', price: 804.5 }
+      ];
 
-    let state;
-    try { state = JSON.parse(localStorage.getItem(DB_KEY) || 'null'); } catch { state = null; }
-    if (!state || typeof state !== 'object') {
-      state = {
-        settings: { bizName: 'العشري للسباكة', phone: '01126279723' },
-        laborCatalog: defaultLaborCatalog.map(x => ({ ...x })),
-        catalog: defaultCatalog.map(x => ({ ...x })),
-        appointments: [],
-        invoices: [],
-        draft: { customer: '', paid: 0, labor: [], materials: [] }
-      };
-    }
-    if (!Array.isArray(state.laborCatalog)) state.laborCatalog = defaultLaborCatalog.map(x => ({ ...x }));
-
-    const saveDB = () => { try { localStorage.setItem(DB_KEY, JSON.stringify(state)); } catch {} };
-    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    const fmtDate = (d) => {
-      const s = String(d ?? '').trim();
-      return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : new Date().toISOString().slice(0, 10);
-    };
-    const lineTotal = (x) => {
-      const qty = Math.max(0, Number(x.qty) || 0);
-      const price = Math.max(0, Number(x.price) || 0);
-      const disc = Math.min(100, Math.max(0, Number(x.disc) || 0));
-      return qty * price * (1 - disc / 100);
-    };
-
-    function goSection(id) {
-      const target = document.getElementById(id);
-      if (!target) return;
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      target.classList.add('active');
-      document.querySelectorAll('[data-go]').forEach(b => b.classList.toggle('active', b.dataset.go === id));
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      render();
-    }
-
-    document.addEventListener('click', (e) => {
-      const go = e.target.closest('[data-go]');
-      if (go) { e.preventDefault(); goSection(go.dataset.go); return; }
-      if (!e.target.closest('.combo-wrap')) document.querySelectorAll('.combo-list.open').forEach(el => el.classList.remove('open'));
-    });
-
-    function bindCombo(inputId, listId, priceId, isLabor, getSource) {
-      const input = document.getElementById(inputId);
-      const list = document.getElementById(listId);
-      const openList = () => {
-        const q = input.value.trim().toLowerCase();
-        const source = getSource();
-        const items = source.filter(c => !q || c.name.toLowerCase().includes(q)).slice(0, 40);
-        list.innerHTML = items.length
-          ? items.map(c => `<button type="button" class="combo-item" data-n="${esc(c.name)}" data-p="${c.price}"><span>${esc(c.name)}</span><strong>${Number(c.price).toLocaleString()}</strong></button>`).join('')
-          : '<div class="combo-item">لا توجد نتائج</div>';
-        list.classList.add('open');
-      };
-      input.addEventListener('focus', openList);
-      input.addEventListener('input', () => { openList(); if (isLabor) calcPreview(); });
-      list.addEventListener('click', (e) => {
-        const btn = e.target.closest('.combo-item[data-n]');
-        if (!btn) return;
-        input.value = btn.dataset.n;
-        document.getElementById(priceId).value = btn.dataset.p;
-        list.classList.remove('open');
-        if (isLabor) calcPreview();
-      });
-    }
-
-    function calcPreview() {
-      const q = Math.max(0, Number(document.getElementById('laborQty').value) || 0);
-      const p = Math.max(0, Number(document.getElementById('laborPrice').value) || 0);
-      document.getElementById('laborPreview').value = (q * p).toLocaleString();
-    }
-
-    function syncPaidInputs(sourceId) {
-      const val = Math.max(0, Number(document.getElementById(sourceId).value) || 0);
-      state.draft.paid = val;
-      document.getElementById('invPaid').value = val;
-      document.getElementById('matPaidInput').value = val;
-      saveDB();
-      render();
-    }
-
-    function addLine(type) {
-      const isL = type === 'labor';
-      const name = document.getElementById(isL ? 'laborItem' : 'matItem').value.trim();
-      const qty = Math.max(1, Number(document.getElementById(isL ? 'laborQty' : 'matQty').value) || 1);
-      const price = Math.max(0, Number(document.getElementById(isL ? 'laborPrice' : 'matPrice').value) || 0);
-      const disc = isL ? 0 : Math.min(100, Math.max(0, Number(document.getElementById('matDisc').value) || 0));
-      if (!name) return alert('اختر أو اكتب الصنف أولاً');
-      if (isL) {
-        state.draft.labor.push({ name, qty, price, disc: 0 });
-        document.getElementById('laborItem').value = '';
-        document.getElementById('laborPrice').value = 0;
-      } else {
-        state.draft.materials.push({ name, qty, price, disc });
-        document.getElementById('matItem').value = '';
-        document.getElementById('matPrice').value = 0;
-        document.getElementById('matDisc').value = 0;
+      let state;
+      try { state = JSON.parse(localStorage.getItem(DB_KEY) || 'null'); } catch { state = null; }
+      if (!state || typeof state !== 'object') {
+        state = {
+          settings: { bizName: 'العشري للسباكة', phone: '01126279723' },
+          laborCatalog: defaultLaborCatalog.map(x => ({ ...x })),
+          catalog: defaultCatalog.map(x => ({ ...x })),
+          appointments: [],
+          invoices: [],
+          draft: { customer: '', paid: 0, labor: [], materials: [] }
+        };
       }
-      saveDB(); render();
-    }
+      if (!Array.isArray(state.laborCatalog)) state.laborCatalog = defaultLaborCatalog.map(x => ({ ...x }));
+      if (!Array.isArray(state.catalog)) state.catalog = defaultCatalog.map(x => ({ ...x }));
+      if (!Array.isArray(state.appointments)) state.appointments = [];
+      if (!Array.isArray(state.invoices)) state.invoices = [];
+      if (!state.draft || typeof state.draft !== 'object') state.draft = { customer: '', paid: 0, labor: [], materials: [] };
 
-    function delLine(type, i) { (type === 'labor' ? state.draft.labor : state.draft.materials).splice(i, 1); saveDB(); render(); }
-    function clearDraft() {
-      state.draft = { customer: '', paid: 0, labor: [], materials: [] };
-      document.getElementById('invCustomer').value = '';
-      document.getElementById('matCustomer').value = '';
-      document.getElementById('invPaid').value = 0;
-      document.getElementById('matPaidInput').value = 0;
-      document.getElementById('matDisc').value = 0;
-      saveDB(); render();
-    }
+      const saveDB = () => { try { localStorage.setItem(DB_KEY, JSON.stringify(state)); } catch {} };
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      const fmtDate = (d) => {
+        const s = String(d ?? '').trim();
+        return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : new Date().toISOString().slice(0, 10);
+      };
+      const lineTotal = (x) => {
+        const qty = Math.max(0, Number(x.qty) || 0);
+        const price = Math.max(0, Number(x.price) || 0);
+        const disc = Math.min(100, Math.max(0, Number(x.disc) || 0));
+        return qty * price * (1 - disc / 100);
+      };
 
-    function saveInvoice(kind) {
-      const lSum = state.draft.labor.reduce((s, x) => s + lineTotal(x), 0);
-      const mSum = state.draft.materials.reduce((s, x) => s + lineTotal(x), 0);
-      const total = lSum + mSum;
-      if (!total) return alert('أضف بنوداً أولاً');
-      const paid = Math.max(0, Number(state.draft.paid) || 0);
-      const customer = (document.getElementById('invCustomer').value.trim() || document.getElementById('matCustomer').value.trim() || 'عميل نقدي');
-      state.invoices.unshift({
-        id: Date.now(), kind, customer,
-        date: new Date().toISOString().slice(0, 10),
-        total, paid,
-        labor: state.draft.labor.map(x => ({ ...x })),
-        materials: state.draft.materials.map(x => ({ ...x }))
+      function goSection(id) {
+        const target = document.getElementById(id);
+        if (!target) return;
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        target.classList.add('active');
+        document.querySelectorAll('[data-go]').forEach(b => b.classList.toggle('active', b.dataset.go === id));
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        render();
+      }
+
+      document.addEventListener('click', (e) => {
+        const go = e.target.closest('[data-go]');
+        if (go) { e.preventDefault(); goSection(go.dataset.go); return; }
+        if (!e.target.closest('.combo-wrap')) document.querySelectorAll('.combo-list.open').forEach(el => el.classList.remove('open'));
       });
-      saveDB(); alert('تم حفظ الفاتورة في السجل'); render();
-    }
 
-    function printData(title, customer, date, labor, materials, paid) {
-      const lSum = (labor || []).reduce((s, x) => s + lineTotal(x), 0);
-      const mSum = (materials || []).reduce((s, x) => s + lineTotal(x), 0);
-      const total = lSum + mSum;
-      const due = Math.max(0, total - paid);
-      const laborRows = (labor || []).map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${lineTotal(x).toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="5">لا توجد بنود</td></tr>';
-      const matRows = (materials || []).map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${Number(x.disc || 0)}%</td><td>${lineTotal(x).toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="6">لا توجد بنود</td></tr>';
-      document.getElementById('printArea').innerHTML = `
-        <h2>${esc(state.settings.bizName)} — ${esc(title)}</h2>
-        <p>العميل: ${esc(customer || 'عميل نقدي')} | التاريخ: ${esc(fmtDate(date))} | الهاتف: ${esc(state.settings.phone)}</p>
-        <h3>المصنعية</h3><table border="1" width="100%" cellspacing="0" cellpadding="6"><thead><tr><th>م</th><th>البيان</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>${laborRows}</tbody></table>
-        <h3>الخامات</h3><table border="1" width="100%" cellspacing="0" cellpadding="6"><thead><tr><th>م</th><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الخصم %</th><th>الإجمالي</th></tr></thead><tbody>${matRows}</tbody></table>
-        <p>الإجمالي: ${total.toLocaleString()} | المدفوع: ${paid.toLocaleString()} | المتبقي: ${due.toLocaleString()}</p>
-      `;
-      window.print();
-    }
+      function bindCombo(inputId, listId, priceId, isLabor, getSource) {
+        const input = document.getElementById(inputId);
+        const list = document.getElementById(listId);
+        if (!input || !list) return;
+        const openList = () => {
+          const q = input.value.trim().toLowerCase();
+          const source = getSource() || [];
+          const items = source.filter(c => !q || String(c.name).toLowerCase().includes(q)).slice(0, 40);
+          list.innerHTML = items.length
+            ? items.map(c => `<button type="button" class="combo-item" data-n="${esc(c.name)}" data-p="${Number(c.price) || 0}"><span>${esc(c.name)}</span><strong>${Number(c.price || 0).toLocaleString()}</strong></button>`).join('')
+            : '<div class="combo-item">لا توجد نتائج</div>';
+          list.classList.add('open');
+        };
+        input.addEventListener('focus', openList);
+        input.addEventListener('input', () => { openList(); if (isLabor) calcPreview(); });
+        list.addEventListener('click', (e) => {
+          const btn = e.target.closest('.combo-item[data-n]');
+          if (!btn) return;
+          input.value = btn.dataset.n;
+          const pEl = document.getElementById(priceId);
+          if (pEl) pEl.value = btn.dataset.p;
+          list.classList.remove('open');
+          if (isLabor) calcPreview();
+        });
+      }
 
-    function printInvoice() {
-      const customer = document.getElementById('invCustomer').value.trim() || document.getElementById('matCustomer').value.trim() || 'عميل نقدي';
-      const paid = Math.max(0, Number(state.draft.paid) || 0);
-      printData('فاتورة', customer, new Date().toISOString().slice(0, 10), state.draft.labor, state.draft.materials, paid);
-    }
+      function calcPreview() {
+        const q = Math.max(0, Number(document.getElementById('laborQty').value) || 0);
+        const p = Math.max(0, Number(document.getElementById('laborPrice').value) || 0);
+        document.getElementById('laborPreview').value = (q * p).toLocaleString();
+      }
 
-    function printHistoryRow(index) {
-      const inv = state.invoices[index];
-      if
+      function syncPaidInputs(sourceId) {
+        const val = Math.max(0, Number(document.getElementById(sourceId).value) || 0);
+        state.draft.paid = val;
+        document.getElementById('invPaid').value = val;
+        document.getElementById('matPaidInput').value = val;
+        saveDB();
+        render();
+      }
+
+      function addLine(type) {
+        const isL = type === 'labor';
+        const name = document.getElementById(isL ? 'laborItem' : 'matItem').value.trim();
+        const qty = Math.max(1, Number(document.getElementById(isL ? 'laborQty' : 'matQty').value) || 1);
+        const price = Math.max(0, Number(document.getElementById(isL ? 'laborPrice' : 'matPrice').value) || 0);
+        const disc = isL ? 0 : Math.min(100, Math.max(0, Number(document.getElementById('matDisc').value) || 0));
+        if (!name) return alert('اختر أو اكتب الصنف أولاً');
+        if (isL) {
+          state.draft.labor.push({ name, qty, price, disc: 0 });
+          document.getElementById('laborItem').value = '';
+          document.getElementById('laborPrice').value = 0;
+        } else {
+          state.draft.materials.push({ name, qty, price, disc });
+          document.getElementById('matItem').value = '';
+          document.getElementById('matPrice').value = 0;
+          document.getElementById('matDisc').value = 0;
+        }
+        saveDB(); render();
+      }
+
+      function clearDraft() {
+        state.draft = { customer: '', paid: 0, labor: [], materials: [] };
+        document.getElementById('invCustomer').value = '';
+        document.getElementById('matCustomer').value = '';
+        document.getElementById('invPaid').value = 0;
+        document.getElementById('matPaidInput').value = 0;
+        document.getElementById('matDisc').value = 0;
+        saveDB(); render();
+      }
+
+      function saveInvoice(kind) {
+        const lSum = state.draft.labor.reduce((s, x) => s + lineTotal(x), 0);
+        const mSum = state.draft.materials.reduce((s, x) => s + lineTotal(x), 0);
+        const total = lSum + mSum;
+        if (!total) return alert('أضف بنوداً أولاً');
+        const paid = Math.max(0, Number(state.draft.paid) || 0);
+        const customer = (document.getElementById('invCustomer').value.trim() || document.getElementById('matCustomer').value.trim() || 'عميل نقدي');
+        state.invoices.unshift({
+          id: Date.now(), kind, customer,
+          date: new Date().toISOString().slice(0, 10),
+          total, paid,
+          labor: state.draft.labor.map(x => ({ ...x })),
+          materials: state.draft.materials.map(x => ({ ...x }))
+        });
+        saveDB(); alert('تم حفظ الفاتورة في السجل'); render();
+      }
+
+      function printData(title, customer, date, labor, materials, paid) {
+        const lSum = (labor || []).reduce((s, x) => s + lineTotal(x), 0);
+        const mSum = (materials || []).reduce((s, x) => s + lineTotal(x), 0);
+        const total = lSum + mSum;
+        const due = Math.max(0, total - paid);
+        const laborRows = (labor || []).map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${lineTotal(x).toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="5">لا توجد بنود</td></tr>';
+        const matRows = (materials || []).map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${Number(x.disc || 0)}%</td><td>${lineTotal(x).toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="6">لا توجد بنود</td></tr>';
+        document.getElementById('printArea').innerHTML = `
+          <h2>${esc(state.settings.bizName)} — ${esc(title)}</h2>
+          <p>العميل: ${esc(customer || 'عميل نقدي')} | التاريخ: ${esc(fmtDate(date))} | الهاتف: ${esc(state.settings.phone)}</p>
+          <h3>المصنعية</h3><table border="1" width="100%" cellspacing="0" cellpadding="6"><thead><tr><th>م</th><th>البيان</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>${laborRows}</tbody></table>
+          <h3>الخامات</h3><table border="1" width="100%" cellspacing="0" cellpadding="6"><thead><tr><th>م</th><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الخصم %</th><th>الإجمالي</th></tr></thead><tbody>${matRows}</tbody></table>
+          <p>الإجمالي: ${total.toLocaleString()} | المدفوع: ${paid.toLocaleString()} | المتبقي: ${due.toLocaleString()}</p>
+        `;
+        window.print();
+      }
+
+      function printInvoice() {
+        const customer = document.getElementById('invCustomer').value.trim() || document.getElementById('matCustomer').value.trim() || 'عميل نقدي';
+        const paid = Math.max(0, Number(state.draft.paid) || 0);
+        printData('فاتورة', customer, new Date().toISOString().slice(0, 10), state.draft.labor, state.draft.materials, paid);
+      }
+
+      function addAppt() {
+        const name = document.getElementById('apptName').value.trim();
+        const date = fmtDate(document.getElementById('apptDate').value);
+        if (!name) return alert('أدخل اسم العميل');
+        state.appointments.unshift({ id: Date.now(), name, phone: document.getElementById('apptPhone').value.trim(), date, note: document.getElementById('apptNote').value.trim() });
+        ['apptName','apptPhone','apptDate','apptNote'].forEach(id => document.getElementById(id).value = '');
+        saveDB(); render();
+      }
+
+      function saveSettings() {
+        state.settings.bizName = document.getElementById('bizName').value.trim() || 'العشري للسباكة';
+        state.settings.phone = document.getElementById('bizPhone').value.trim() || '01126279723';
+        saveDB(); render(); alert('تم الحفظ');
+      }
+
+      function addCatalog() {
+        const name = document.getElementById('catName').value.trim();
+        const price = Math.max(0, Number(document.getElementById('catPrice').value) || 0);
+        if (!name) return alert('أدخل اسم الصنف');
+        state.catalog.unshift({ name, price });
+        document.getElementById('catName').value = ''; document.getElementById('catPrice').value = '';
+        saveDB(); render();
+      }
+
+      function resetCatalog() {
+        if (!confirm('استبدال الكتالوج بقائمة إيجيك 19-11-2026؟')) return;
+        state.catalog = defaultCatalog.map(x => ({ ...x }));
+        state.laborCatalog = defaultLaborCatalog.map(x => ({ ...x }));
+        saveDB(); render();
+      }
+
+      function clearHistory() {
+        if (confirm('مسح السجل؟')) { state.invoices = []; saveDB(); render(); }
+      }
+
+      function render() {
+        try {
+          document.getElementById('kpiDate').textContent = new Date().toISOString().slice(0, 10);
+          document.getElementById('hdrName').textContent = state.settings.bizName;
+          document.getElementById('bizName').value = state.settings.bizName;
+          document.getElementById('bizPhone').value = state.settings.phone;
+
+          const totalAll = state.invoices.reduce((s, x) => s + (Number(x.total) || 0), 0);
+          const paidAll = state.invoices.reduce((s, x) => s + (Number(x.paid) || 0), 0);
+          const dueAll = Math.max(0, totalAll - paidAll);
+          document.getElementById('kpiInv').textContent = state.invoices.length;
+          document.getElementById('kpiAppt').textContent = state.appointments.length;
+          document.getElementById('kpiDue').textContent = dueAll.toLocaleString();
+          document.getElementById('kpiPaid').textContent = paidAll.toLocaleString();
+
+          document.getElementById('dashAppts').innerHTML = state.appointments.slice(0, 4).map((a, i) => `<tr><td>${i+1}</td><td class="name-col">${esc(a.name)}</td><td>${esc(a.phone)}</td><td class="date-col">${esc(fmtDate(a.date))}</td><td class="name-col">${esc(a.note)}</td></tr>`).join('') || '<tr><td colspan="5">لا توجد مواعيد</td></tr>';
+          document.getElementById('dashInv').innerHTML = state.invoices.slice(0, 4).map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.kind)}</td><td class="name-col">${esc(x.customer)}</td><td class="date-col">${esc(fmtDate(x.date))}</td><td>${Number(x.total || 0).toLocaleString()}</td></tr>`).join('') || '<tr><td colspan="5">لا توجد فواتير</td></tr>';
+
+          const apptBody = document.getElementById('apptBody');
+          apptBody.innerHTML = state.appointments.map((a, i) => `<tr><td>${i+1}</td><td class="name-col">${esc(a.name)}</td><td>${esc(a.phone)}</td><td class="date-col">${esc(fmtDate(a.date))}</td><td class="name-col">${esc(a.note)}</td><td><button type="button" class="btn btn-red del-appt" data-i="${i}" style="width:auto;padding:3px 8px">🗑️</button></td></tr>`).join('');
+
+          const lSum = state.draft.labor.reduce((s, x) => s + lineTotal(x), 0);
+          const mSum = state.draft.materials.reduce((s, x) => s + lineTotal(x), 0);
+          const paid = Math.max(0, Number(state.draft.paid) || 0);
+          document.getElementById('invPaid').value = paid;
+          document.getElementById('matPaidInput').value = paid;
+
+          document.getElementById('laborBody').innerHTML = state.draft.labor.map((x, i) => `<tr><td>${i+1}</td><td class="name-col">${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${lineTotal(x).toLocaleString()}</td><td><button type="button" class="btn btn-red del-line" data-t="labor" data-i="${i}" style="width:auto;padding:3px 8px">🗑️</button></td></tr>`).join('');
+          document.getElementById('matBody').innerHTML = state.draft.materials.map((x, i) => `<tr><td>${i+1}</td><td class="name-col">${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${Number(x.disc || 0)}%</td><td>${lineTotal(x).toLocaleString()}</td><td><button type="button" class="btn btn-red del-line" data-t="mat" data-i="${i}" style="width:auto;padding:3px 8px">🗑️</button></td></tr>`).join('');
+
+          document.getElementById('laborSum').textContent = lSum.toLocaleString();
+          document.getElementById('laborPaid').textContent = paid.toLocaleString();
+          document.getElementById('laborDue').textContent = Math.max(0, lSum - paid).toLocaleString();
+          document.getElementById('matSum').textContent = mSum.toLocaleString();
+          document.getElementById('matPaid').textContent = paid.toLocaleString();
+          document.getElementById('matDue').textContent = Math.max(0, mSum - paid).toLocaleString();
+
+          document.getElementById('histBody').innerHTML = state.invoices.map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.kind)}</td><td class="name-col">${esc(x.customer)}</td><td class="date-col">${esc(fmtDate(x.date))}</td><td>${Number(x.total || 0).toLocaleString()}</td><td>${Math.max(0, Number(x.total || 0) - Number(x.paid || 0)).toLocaleString()}</td><td><button type="button" class="btn btn-blue print-hist" data-i="${i}" style="width:auto;padding:3px 8px">🖨️</button></td></tr>`).join('');
+          document.getElementById('catBody').innerHTML = state.catalog.map((c, i) => `<tr><td class="name-col">${esc(c.name)}</td><td>${Number(c.price).toLocaleString()}</td><td><button type="button" class="btn btn-red del-cat" data-i="${i}" style="width:auto;padding:3px 8px">🗑️</button></td></tr>`).join('');
+          calcPreview();
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      document.getElementById('apptBody').addEventListener('click', (e) => {
+        const b = e.target.closest('.del-appt');
+        if (!b) return;
+        state.appointments.splice(Number(b.dataset.i), 1);
+        saveDB(); render();
+      });
+
+      document.getElementById('laborBody').addEventListener('click', (e) => {
+        const b = e.target.closest('.del-line');
+        if (!b) return;
+        state.draft.labor.splice(Number(b.dataset.i), 1);
+        saveDB(); render();
+      });
+
+      document.getElementById('matBody').addEventListener('click', (e) => {
+        const b = e.target.closest('.del-line');
+        if (!b) return;
+        state.draft.materials.splice(Number(b.dataset.i), 1);
+        saveDB(); render();
+      });
+
+      document.getElementById('histBody').addEventListener('click', (e) => {
+        const b = e.target.closest('.print-hist');
+        if (!b) return;
+        const inv = state.invoices[Number(b.dataset.i)];
+        if (!inv) return;
+        printData(`فاتورة ${inv.kind}`, inv.customer, inv.date, inv.labor || [], inv.materials || [], inv.paid || 0);
+      });
+
+      document.getElementById('catBody').addEventListener('click', (e) => {
+        const b = e.target.closest('.del-cat');
+        if (!b) return;
+        state.catalog.splice(Number(b.dataset.i), 1);
+        saveDB(); render();
+      });
+
+      document.getElementById('addApptBtn').addEventListener('click', addAppt);
+      document.getElementById('addLaborBtn').addEventListener('click', () => addLine('labor'));
+      document.getElementById('addMatBtn').addEventListener('click', () => addLine('mat'));
+      document.getElementById('invPaid').addEventListener('input', () => syncPaidInputs('invPaid'));
+      document.getElementById('matPaidInput').addEventListener('input', () => syncPaidInputs('matPaidInput'));
+      document.getElementById('laborQty').addEventListener('input', calcPreview);
+      document.getElementById('laborPrice').addEventListener('input', calcPreview);
+
+      document.getElementById('clearDraftLaborBtn').addEventListener('click', clearDraft);
+      document.getElementById('clearDraftMatBtn').addEventListener('click', clearDraft);
+      document.getElementById('saveLaborBtn').addEventListener('click', () => saveInvoice('مصنعية'));
+      document.getElementById('saveMatBtn').addEventListener('click', () => saveInvoice('خامات'));
+      document.getElementById('printLaborBtn').addEventListener('click', printInvoice);
+      document.getElementById('printMatBtn').addEventListener('click', printInvoice);
+
+      document.getElementById('saveSettingsBtn').addEventListener('click', saveSettings);
+      document.getElementById('addCatalogBtn').addEventListener('click', addCatalog);
+      document.getElementById('resetCatalogBtn').addEventListener('click', resetCatalog);
+      document.getElementById('clearHistoryBtn').addEventListener('click', clearHistory);
+
+      bindCombo('laborItem', 'laborCombo', 'laborPrice', true, () => state.laborCatalog);
+      bindCombo('matItem', 'matCombo', 'matPrice', false, () => state.catalog);
+
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+      render();
+    })();
+  </script>
+</body>
+</html>
