@@ -39,7 +39,6 @@
       gap: 8px;
     }
     .banner-title { margin: 0; font-size: 1.05rem; font-weight: 900; color: var(--gold); line-height: 1.2; }
-    .banner-sub { display: none !important; }
     .banner-tag { font-size: 0.75rem; font-weight: 800; color: var(--gold); white-space: nowrap; }
 
     /* شريط الأقسام في الأعلى */
@@ -66,11 +65,10 @@
     }
     .nav-btn.active { background: var(--blue-500); border-color: var(--gold); }
 
-    .app-shell { flex: 1 0 auto; width: 100%; max-width: 1100px; margin: 0 auto; padding: 10px 10px 20px; }
+    .app-shell { flex: 1 0 auto; width: 100%; max-width: 1100px; margin: 0 auto; padding: 10px 10px 24px; }
     .section { display: none; }
     .section.active { display: block; }
 
-    /* شبكة الكروت الإحصائية */
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
     @media (min-width: 820px) { .kpi-grid { grid-template-columns: repeat(5, 1fr); } }
     .kpi { background: #fff; border: 2px solid var(--border); border-radius: 14px; padding: 10px 8px; text-align: center; }
@@ -103,7 +101,6 @@
     .btn-red { background: var(--red); }
     .btn-mini { width: auto; padding: 4px 9px; font-size: 0.8rem; border-radius: 8px; background: #fff; color: var(--navy-900); border: none; cursor: pointer; font-weight: 800; }
 
-    /* قائمة بحث منسدلة */
     .combo-wrap { position: relative; }
     .combo-list {
       position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 90;
@@ -117,11 +114,12 @@
     }
     .combo-item:last-child { border-bottom: none; }
 
-    .tbl-wrap { overflow-x: auto; }
-    table { width: 100%; min-width: 440px; border-collapse: collapse; font-size: 0.85rem; }
+    .tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.84rem; }
     th { background: #e3effc; color: var(--navy-900); padding: 7px 6px; border: 1px solid var(--border); white-space: nowrap; }
     td { padding: 7px 6px; border: 1px solid #dbe7f5; text-align: center; font-weight: 800; white-space: nowrap; }
-    td.name-col { text-align: right; white-space: normal; min-width: 140px; }
+    td.name-col { text-align: right; white-space: normal; min-width: 150px; }
+    td.date-col { direction: ltr; unicode-bidi: isolate; min-width: 96px; }
 
     .sum-box { display: grid; gap: 6px; margin: 10px 0; }
     .sum-row { display: flex; justify-content: space-between; padding: 9px 12px; border-radius: 10px; font-weight: 900; }
@@ -173,7 +171,7 @@
         <div class="panel">
           <div class="panel-head"><span>🧾 آخر الفواتير</span><button type="button" class="btn-mini" data-go="settings">عرض الكل ←</button></div>
           <div class="panel-body tbl-wrap">
-            <table><thead><tr><th>م</th><th>النوع</th><th>التاريخ</th><th>المبلغ</th></tr></thead><tbody id="dashInv"></tbody></table>
+            <table><thead><tr><th>م</th><th>النوع</th><th>العميل</th><th>التاريخ</th><th>المبلغ</th></tr></thead><tbody id="dashInv"></tbody></table>
           </div>
         </div>
       </section>
@@ -184,7 +182,7 @@
           <div class="panel-body">
             <div class="row-2">
               <div><label>اسم العميل</label><input id="apptName" placeholder="أحمد محمد علي" /></div>
-              <div><label>رقم الهاتف</label><input id="apptPhone" placeholder="01012345678" /></div>
+              <div><label>رقم الهاتف</label><input id="apptPhone" type="tel" placeholder="01012345678" /></div>
               <div><label>التاريخ</label><input id="apptDate" type="date" /></div>
               <div><label>ملاحظات</label><input id="apptNote" placeholder="تركيب سخان مياه" /></div>
             </div>
@@ -202,14 +200,14 @@
           <div class="panel-body">
             <div class="row-2">
               <div><label>اسم العميل</label><input id="invCustomer" placeholder="أحمد محمد علي" /></div>
-              <div><label>المدفوع (ج.م)</label><input id="invPaid" type="number" min="0" value="0" /></div>
+              <div><label>المدفوع (ج.م)</label><input id="invPaid" type="number" min="0" step="0.5" value="0" /></div>
               <div class="combo-wrap">
                 <label>نوع العمل</label>
                 <input id="laborItem" autocomplete="off" placeholder="ابحث أو اختر..." />
                 <div class="combo-list" id="laborCombo"></div>
               </div>
               <div><label>الكمية</label><input id="laborQty" type="number" min="1" value="1" /></div>
-              <div><label>سعر الوحدة</label><input id="laborPrice" type="number" min="0" value="0" /></div>
+              <div><label>سعر الوحدة</label><input id="laborPrice" type="number" min="0" step="0.5" value="0" /></div>
               <div><label>إجمالي البند</label><input id="laborPreview" readonly value="0" /></div>
             </div>
             <button type="button" class="btn btn-blue" id="addLaborBtn">+ إضافة بند مصنعية</button>
@@ -236,13 +234,14 @@
           <div class="panel-body">
             <div class="row-2">
               <div><label>اسم العميل</label><input id="matCustomer" placeholder="أحمد محمد علي" /></div>
+              <div><label>المدفوع (ج.م)</label><input id="matPaidInput" type="number" min="0" step="0.5" value="0" /></div>
               <div class="combo-wrap">
                 <label>الصنف</label>
                 <input id="matItem" autocomplete="off" placeholder="ابحث: كوع، محبس، مواسير..." />
                 <div class="combo-list" id="matCombo"></div>
               </div>
               <div><label>الكمية</label><input id="matQty" type="number" min="1" value="1" /></div>
-              <div><label>سعر الوحدة</label><input id="matPrice" type="number" min="0" value="0" /></div>
+              <div><label>سعر الوحدة</label><input id="matPrice" type="number" min="0" step="0.25" value="0" /></div>
             </div>
             <button type="button" class="btn btn-blue" id="addMatBtn">+ إضافة صنف خامات</button>
             <div class="tbl-wrap" style="margin-top:10px">
@@ -268,12 +267,12 @@
           <div class="panel-body">
             <div class="row-2">
               <div><label>اسم النشاط</label><input id="bizName" /></div>
-              <div><label>رقم الهاتف</label><input id="bizPhone" /></div>
+              <div><label>رقم الهاتف</label><input id="bizPhone" type="tel" /></div>
             </div>
             <button type="button" class="btn btn-green" onclick="saveSettings()">💾 حفظ الإعدادات</button>
 
             <div class="tbl-wrap" style="margin-top:12px">
-              <table><thead><tr><th>م</th><th>النوع</th><th>العميل</th><th>التاريخ</th><th>الإجمالي</th><th>المتبقي</th></tr></thead><tbody id="histBody"></tbody></table>
+              <table><thead><tr><th>م</th><th>النوع</th><th>العميل</th><th>التاريخ</th><th>الإجمالي</th><th>المتبقي</th><th>طباعة</th></tr></thead><tbody id="histBody"></tbody></table>
             </div>
 
             <div class="row-2" style="margin-top:12px">
@@ -333,6 +332,10 @@
 
     const saveDB = () => { try { localStorage.setItem(DB_KEY, JSON.stringify(state)); } catch {} };
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const fmtDate = (d) => {
+      const s = String(d ?? '').trim();
+      return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : new Date().toISOString().slice(0, 10);
+    };
 
     function goSection(id) {
       const target = document.getElementById(id);
@@ -374,16 +377,25 @@
     }
 
     function calcPreview() {
-      const q = Number(document.getElementById('laborQty').value) || 0;
-      const p = Number(document.getElementById('laborPrice').value) || 0;
+      const q = Math.max(0, Number(document.getElementById('laborQty').value) || 0);
+      const p = Math.max(0, Number(document.getElementById('laborPrice').value) || 0);
       document.getElementById('laborPreview').value = (q * p).toLocaleString();
+    }
+
+    function syncPaidInputs(sourceId) {
+      const val = Math.max(0, Number(document.getElementById(sourceId).value) || 0);
+      state.draft.paid = val;
+      document.getElementById('invPaid').value = val;
+      document.getElementById('matPaidInput').value = val;
+      saveDB();
+      render();
     }
 
     function addLine(type) {
       const isL = type === 'labor';
       const name = document.getElementById(isL ? 'laborItem' : 'matItem').value.trim();
-      const qty = Number(document.getElementById(isL ? 'laborQty' : 'matQty').value) || 1;
-      const price = Number(document.getElementById(isL ? 'laborPrice' : 'matPrice').value) || 0;
+      const qty = Math.max(1, Number(document.getElementById(isL ? 'laborQty' : 'matQty').value) || 1);
+      const price = Math.max(0, Number(document.getElementById(isL ? 'laborPrice' : 'matPrice').value) || 0);
       if (!name) return alert('اختر أو اكتب الصنف أولاً');
       (isL ? state.draft.labor : state.draft.materials).push({ name, qty, price });
       document.getElementById(isL ? 'laborItem' : 'matItem').value = '';
@@ -392,42 +404,71 @@
     }
 
     function delLine(type, i) { (type === 'labor' ? state.draft.labor : state.draft.materials).splice(i, 1); saveDB(); render(); }
-    function clearDraft() { state.draft = { customer: '', paid: 0, labor: [], materials: [] }; saveDB(); render(); }
+    function clearDraft() {
+      state.draft = { customer: '', paid: 0, labor: [], materials: [] };
+      document.getElementById('invCustomer').value = '';
+      document.getElementById('matCustomer').value = '';
+      document.getElementById('invPaid').value = 0;
+      document.getElementById('matPaidInput').value = 0;
+      saveDB(); render();
+    }
 
     function saveInvoice(kind) {
       const lSum = state.draft.labor.reduce((s, x) => s + x.qty * x.price, 0);
       const mSum = state.draft.materials.reduce((s, x) => s + x.qty * x.price, 0);
       const total = lSum + mSum;
       if (!total) return alert('أضف بنوداً أولاً');
-      const paid = Number(document.getElementById('invPaid').value) || 0;
+      const paid = Math.max(0, Number(state.draft.paid) || 0);
+      const customer = (document.getElementById('invCustomer').value.trim() || document.getElementById('matCustomer').value.trim() || 'عميل نقدي');
       state.invoices.unshift({
-        id: Date.now(), kind,
-        customer: document.getElementById('invCustomer').value.trim() || document.getElementById('matCustomer').value.trim() || 'عميل نقدي',
-        date: new Date().toISOString().slice(0, 10), total, paid
+        id: Date.now(), kind, customer,
+        date: new Date().toISOString().slice(0, 10),
+        total, paid,
+        labor: [...state.draft.labor],
+        materials: [...state.draft.materials]
       });
-      saveDB(); alert('تم حفظ الفاتورة'); render();
+      saveDB(); alert('تم حفظ الفاتورة في السجل'); render();
+    }
+
+    function printData(title, customer, date, labor, materials, paid) {
+      const lSum = (labor || []).reduce((s, x) => s + x.qty * x.price, 0);
+      const mSum = (materials || []).reduce((s, x) => s + x.qty * x.price, 0);
+      const total = lSum + mSum;
+      const due = Math.max(0, total - paid);
+      const rows = (arr) => (arr || []).map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${x.qty*x.price}</td></tr>`).join('') || '<tr><td colspan="5">لا توجد بنود</td></tr>';
+      document.getElementById('printArea').innerHTML = `
+        <h2>${esc(state.settings.bizName)} — ${esc(title)}</h2>
+        <p>العميل: ${esc(customer || 'عميل نقدي')} | التاريخ: ${esc(fmtDate(date))} | الهاتف: ${esc(state.settings.phone)}</p>
+        <h3>المصنعية</h3><table border="1" width="100%" cellspacing="0" cellpadding="6">${rows(labor)}</table>
+        <h3>الخامات</h3><table border="1" width="100%" cellspacing="0" cellpadding="6">${rows(materials)}</table>
+        <p>الإجمالي: ${total.toLocaleString()} | المدفوع: ${paid.toLocaleString()} | المتبقي: ${due.toLocaleString()}</p>
+      `;
+      window.print();
     }
 
     function printInvoice() {
-      const lSum = state.draft.labor.reduce((s, x) => s + x.qty * x.price, 0);
-      const mSum = state.draft.materials.reduce((s, x) => s + x.qty * x.price, 0);
-      const paid = Number(document.getElementById('invPaid').value) || 0;
-      const rows = (arr) => arr.map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${x.qty*x.price}</td></tr>`).join('') || '<tr><td colspan="5">لا توجد بنود</td></tr>';
-      document.getElementById('printArea').innerHTML = `<h2>${esc(state.settings.bizName)}</h2><h3>المصنعية</h3><table border="1" width="100%" cellspacing="0" cellpadding="6">${rows(state.draft.labor)}</table><h3>الخامات</h3><table border="1" width="100%" cellspacing="0" cellpadding="6">${rows(state.draft.materials)}</table><p>الإجمالي: ${(lSum+mSum).toLocaleString()} | المدفوع: ${paid.toLocaleString()} | المتبقي: ${Math.max(0, lSum+mSum-paid).toLocaleString()}</p>`;
-      window.print();
+      const customer = document.getElementById('invCustomer').value.trim() || document.getElementById('matCustomer').value.trim() || 'عميل نقدي';
+      const paid = Math.max(0, Number(state.draft.paid) || 0);
+      printData('فاتورة', customer, new Date().toISOString().slice(0, 10), state.draft.labor, state.draft.materials, paid);
+    }
+
+    function printHistoryRow(index) {
+      const inv = state.invoices[index];
+      if (!inv) return;
+      printData(`فاتورة ${inv.kind}`, inv.customer, inv.date, inv.labor || [], inv.materials || [], inv.paid || 0);
     }
 
     function addAppt() {
       const name = document.getElementById('apptName').value.trim();
-      const date = document.getElementById('apptDate').value;
-      if (!name || !date) return alert('أدخل اسم العميل والتاريخ');
+      const date = fmtDate(document.getElementById('apptDate').value);
+      if (!name) return alert('أدخل اسم العميل');
       state.appointments.unshift({ id: Date.now(), name, phone: document.getElementById('apptPhone').value.trim(), date, note: document.getElementById('apptNote').value.trim() });
       ['apptName','apptPhone','apptDate','apptNote'].forEach(id => document.getElementById(id).value = '');
       saveDB(); render();
     }
     function delAppt(i) { state.appointments.splice(i, 1); saveDB(); render(); }
     function saveSettings() { state.settings.bizName = document.getElementById('bizName').value.trim() || 'العشري للسباكة'; state.settings.phone = document.getElementById('bizPhone').value.trim() || '01126279723'; saveDB(); render(); alert('تم الحفظ'); }
-    function addCatalog() { const name = document.getElementById('catName').value.trim(); const price = Number(document.getElementById('catPrice').value) || 0; if (!name) return; state.catalog.unshift({ name, price }); document.getElementById('catName').value = ''; document.getElementById('catPrice').value = ''; saveDB(); render(); }
+    function addCatalog() { const name = document.getElementById('catName').value.trim(); const price = Math.max(0, Number(document.getElementById('catPrice').value) || 0); if (!name) return alert('أدخل اسم الصنف'); state.catalog.unshift({ name, price }); document.getElementById('catName').value = ''; document.getElementById('catPrice').value = ''; saveDB(); render(); }
     function delCatalog(i) { state.catalog.splice(i, 1); saveDB(); render(); }
     function resetCatalog() { state.catalog = [...defaultCatalog]; saveDB(); render(); }
     function clearHistory() { if (confirm('مسح السجل؟')) { state.invoices = []; saveDB(); render(); } }
@@ -438,34 +479,35 @@
       document.getElementById('bizName').value = state.settings.bizName;
       document.getElementById('bizPhone').value = state.settings.phone;
 
-      const totalAll = state.invoices.reduce((s, x) => s + x.total, 0);
-      const paidAll = state.invoices.reduce((s, x) => s + x.paid, 0);
+      const totalAll = state.invoices.reduce((s, x) => s + (Number(x.total) || 0), 0);
+      const paidAll = state.invoices.reduce((s, x) => s + (Number(x.paid) || 0), 0);
       const dueAll = Math.max(0, totalAll - paidAll);
       document.getElementById('kpiInv').textContent = state.invoices.length;
       document.getElementById('kpiAppt').textContent = state.appointments.length;
       document.getElementById('kpiDue').textContent = dueAll.toLocaleString();
       document.getElementById('kpiPaid').textContent = paidAll.toLocaleString();
 
-      document.getElementById('dashAppts').innerHTML = state.appointments.slice(0, 4).map((a, i) => `<tr><td>${i+1}</td><td>${esc(a.name)}</td><td>${esc(a.phone)}</td><td>${esc(a.date)}</td><td>${esc(a.note)}</td></tr>`).join('') || '<tr><td colspan="5">لا توجد مواعيد</td></tr>';
-      document.getElementById('dashInv').innerHTML = state.invoices.slice(0, 4).map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.kind)}</td><td>${esc(x.date)}</td><td>${Number(x.total).toLocaleString()}</td></tr>`).join('') || '<tr><td colspan="4">لا توجد فواتير</td></tr>';
-      document.getElementById('apptBody').innerHTML = state.appointments.map((a, i) => `<tr><td>${i+1}</td><td>${esc(a.name)}</td><td>${esc(a.phone)}</td><td>${esc(a.date)}</td><td>${esc(a.note)}</td><td><button type="button" class="btn btn-red" style="width:auto;padding:3px 8px" onclick="delAppt(${i})">🗑️</button></td></tr>`).join('');
+      document.getElementById('dashAppts').innerHTML = state.appointments.slice(0, 4).map((a, i) => `<tr><td>${i+1}</td><td class="name-col">${esc(a.name)}</td><td>${esc(a.phone)}</td><td class="date-col">${esc(fmtDate(a.date))}</td><td class="name-col">${esc(a.note)}</td></tr>`).join('') || '<tr><td colspan="5">لا توجد مواعيد</td></tr>';
+      document.getElementById('dashInv').innerHTML = state.invoices.slice(0, 4).map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.kind)}</td><td class="name-col">${esc(x.customer)}</td><td class="date-col">${esc(fmtDate(x.date))}</td><td>${Number(x.total || 0).toLocaleString()}</td></tr>`).join('') || '<tr><td colspan="5">لا توجد فواتير</td></tr>';
+      document.getElementById('apptBody').innerHTML = state.appointments.map((a, i) => `<tr><td>${i+1}</td><td class="name-col">${esc(a.name)}</td><td>${esc(a.phone)}</td><td class="date-col">${esc(fmtDate(a.date))}</td><td class="name-col">${esc(a.note)}</td><td><button type="button" class="btn btn-red" style="width:auto;padding:3px 8px" onclick="delAppt(${i})">🗑️</button></td></tr>`).join('');
 
       const lSum = state.draft.labor.reduce((s, x) => s + x.qty * x.price, 0);
       const mSum = state.draft.materials.reduce((s, x) => s + x.qty * x.price, 0);
-      const paid = Number(document.getElementById('invPaid').value) || 0;
-      const due = Math.max(0, lSum + mSum - paid);
+      const paid = Math.max(0, Number(state.draft.paid) || 0);
+      document.getElementById('invPaid').value = paid;
+      document.getElementById('matPaidInput').value = paid;
 
       document.getElementById('laborBody').innerHTML = state.draft.labor.map((x, i) => `<tr><td>${i+1}</td><td class="name-col">${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${x.qty*x.price}</td><td><button type="button" class="btn btn-red" style="width:auto;padding:3px 8px" onclick="delLine('labor',${i})">🗑️</button></td></tr>`).join('');
       document.getElementById('matBody').innerHTML = state.draft.materials.map((x, i) => `<tr><td>${i+1}</td><td class="name-col">${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${x.qty*x.price}</td><td><button type="button" class="btn btn-red" style="width:auto;padding:3px 8px" onclick="delLine('mat',${i})">🗑️</button></td></tr>`).join('');
 
       document.getElementById('laborSum').textContent = lSum.toLocaleString();
       document.getElementById('laborPaid').textContent = paid.toLocaleString();
-      document.getElementById('laborDue').textContent = due.toLocaleString();
+      document.getElementById('laborDue').textContent = Math.max(0, lSum - paid).toLocaleString();
       document.getElementById('matSum').textContent = mSum.toLocaleString();
       document.getElementById('matPaid').textContent = paid.toLocaleString();
-      document.getElementById('matDue').textContent = due.toLocaleString();
+      document.getElementById('matDue').textContent = Math.max(0, mSum - paid).toLocaleString();
 
-      document.getElementById('histBody').innerHTML = state.invoices.map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.kind)}</td><td>${esc(x.customer)}</td><td>${esc(x.date)}</td><td>${x.total.toLocaleString()}</td><td>${Math.max(0,x.total-x.paid).toLocaleString()}</td></tr>`).join('');
+      document.getElementById('histBody').innerHTML = state.invoices.map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.kind)}</td><td class="name-col">${esc(x.customer)}</td><td class="date-col">${esc(fmtDate(x.date))}</td><td>${Number(x.total || 0).toLocaleString()}</td><td>${Math.max(0, Number(x.total || 0) - Number(x.paid || 0)).toLocaleString()}</td><td><button type="button" class="btn btn-blue" style="width:auto;padding:3px 8px" onclick="printHistoryRow(${i})">🖨️</button></td></tr>`).join('');
       document.getElementById('catBody').innerHTML = state.catalog.map((c, i) => `<tr><td class="name-col">${esc(c.name)}</td><td>${Number(c.price).toLocaleString()}</td><td><button type="button" class="btn btn-red" style="width:auto;padding:3px 8px" onclick="delCatalog(${i})">🗑️</button></td></tr>`).join('');
       calcPreview();
     }
@@ -473,7 +515,8 @@
     document.getElementById('addApptBtn').addEventListener('click', addAppt);
     document.getElementById('addLaborBtn').addEventListener('click', () => addLine('labor'));
     document.getElementById('addMatBtn').addEventListener('click', () => addLine('mat'));
-    document.getElementById('invPaid').addEventListener('input', render);
+    document.getElementById('invPaid').addEventListener('input', () => syncPaidInputs('invPaid'));
+    document.getElementById('matPaidInput').addEventListener('input', () => syncPaidInputs('matPaidInput'));
     document.getElementById('laborQty').addEventListener('input', calcPreview);
     document.getElementById('laborPrice').addEventListener('input', calcPreview);
     bindCombo('laborItem', 'laborCombo', 'laborPrice', true);
