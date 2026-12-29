@@ -11,8 +11,10 @@
       --navy-950: #041533;
       --navy-900: #07275c;
       --blue-600: #1565c0;
+      --sky: #42a5f5;
       --gold: #ffd400;
       --green: #168a47;
+      --purple: #7e22ce;
       --orange: #f57c00;
       --red: #dc2626;
       --bg-top: #d8e8fa;
@@ -129,6 +131,44 @@
     }
     .search-box { margin-bottom: 10px; }
     .search-box input { border-radius: 999px; }
+
+    /* قائمة منسدلة تفاعلية للبحث والاختيار */
+    .combo-wrap { position: relative; }
+    .combo-list {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      z-index: 90;
+      max-height: 240px;
+      overflow-y: auto;
+      background: #fff;
+      border: 2px solid var(--blue-600);
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(4, 21, 51, 0.22);
+      display: none;
+    }
+    .combo-list.open { display: block; }
+    .combo-item {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #e2ecf8;
+      border-radius: 0;
+      background: #fff;
+      color: var(--text);
+      text-align: right;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .combo-item:last-child { border-bottom: none; }
+    .combo-item:hover, .combo-item:active { background: #e8f1fc; }
+    .combo-price { color: var(--green); white-space: nowrap; font-weight: 900; }
 
     .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .flt-btn {
@@ -268,9 +308,15 @@
           <button type="button" class="flt-btn" data-af="done">تم التنفيذ</button>
         </div>
         <div class="row-2">
-          <div class="field"><label>اسم العميل</label><input id="apptName" placeholder="أحمد محمد علي" /></div>
+          <div class="field"><label>اسم العميل</label><input id="apptName" list="clientsList" placeholder="أحمد محمد علي" /></div>
           <div class="field"><label>رقم الهاتف</label><input id="apptPhone" placeholder="01012345678" /></div>
-          <div class="field"><label>نوع الخدمة</label><input id="apptService" list="catalogList" placeholder="تركيب سخان مياه" /></div>
+          <div class="field">
+            <label>نوع الخدمة</label>
+            <div class="combo-wrap">
+              <input id="apptService" autocomplete="off" placeholder="ابحث أو اختر خدمة..." />
+              <div class="combo-list" id="apptCombo"></div>
+            </div>
+          </div>
           <div class="field"><label>التاريخ</label><input id="apptDate" type="date" /></div>
         </div>
         <button type="button" class="add-btn" id="addApptBtn">+ إضافة موعد</button>
@@ -287,7 +333,13 @@
           <div class="field"><label>المدفوع</label><input id="invPaid" type="number" min="0" placeholder="0" /></div>
         </div>
         <div class="row-2">
-          <div class="field"><label>نوع العمل</label><input id="laborItem" list="catalogList" placeholder="تركيب مواسير + خلاط" /></div>
+          <div class="field">
+            <label>نوع العمل</label>
+            <div class="combo-wrap">
+              <input id="laborItem" autocomplete="off" placeholder="ابحث أو اختر بند المصنعية..." />
+              <div class="combo-list" id="laborCombo"></div>
+            </div>
+          </div>
           <div class="field"><label>سعر الوحدة</label><input id="laborPrice" type="number" min="0" placeholder="800" /></div>
         </div>
         <div class="row-2">
@@ -322,7 +374,13 @@
       <div class="card">
         <div class="row-2">
           <div class="field"><label>اسم العميل</label><input id="matCustomer" list="clientsList" placeholder="أحمد محمد علي" /></div>
-          <div class="field"><label>الصنف (ابحث في إيجيك 2026)</label><input id="matItem" list="catalogList" placeholder="اكتب للبحث مثل: كوع، محبس، مواسير..." /></div>
+          <div class="field">
+            <label>الصنف (ابحث في إيجيك 2026)</label>
+            <div class="combo-wrap">
+              <input id="matItem" autocomplete="off" placeholder="اكتب للبحث مثل: كوع، محبس، مواسير..." />
+              <div class="combo-list" id="matCombo"></div>
+            </div>
+          </div>
         </div>
         <div class="row-2">
           <div class="field"><label>سعر الوحدة</label><input id="matPrice" type="number" min="0" placeholder="0" /></div>
@@ -401,7 +459,6 @@
   </main>
 
   <div id="printArea"></div>
-  <datalist id="catalogList"></datalist>
   <datalist id="clientsList"></datalist>
 
   <nav class="bottom-nav no-print">
@@ -412,7 +469,7 @@
   </nav>
 
   <script>
-    const DB_KEY = 'elashry_plumbing_egic_2026_v1';
+    const DB_KEY = 'elashry_plumbing_egic_2026_v2';
     const titles = {
       home: 'العشري للسباكة',
       appointments: 'مواعيد العملاء',
@@ -422,7 +479,6 @@
       settings: 'الإعدادات والكتالوج'
     };
 
-    // كتالوج المصرية الألمانية إيجيك (EGIC) 2026 + بنود المصنعية
     const defaultCatalog = [
       // مواسير BR (المصرية الألمانية - إيجيك 2026)
       { name: 'مواسير ألومنيوم أسود 20 مم 4م PPR PN20 (EGIC BR)', price: 66 },
@@ -433,7 +489,7 @@
       { name: 'مواسير فايبر أسود 90 مم PPR PN16 (EGIC BR)', price: 935.25 },
       { name: 'مواسير فايبر أسود 110 مم PPR PN16 (EGIC BR)', price: 1488 },
 
-      // قطع لحام BR (مسلوب - جلبة - تي)
+      // قطع لحام BR
       { name: 'جلبة لحام 20 مم (EGIC BR)', price: 14.5 },
       { name: 'بردة لحام محبس بلية 20 مم (EGIC BR)', price: 6.25 },
       { name: 'مسلوب لحام 40/32 (EGIC BR)', price: 55.5 },
@@ -484,7 +540,7 @@
       { name: 'مانع ارتداد بلاكور 32 مم (EGIC BR)', price: 581.5 },
       { name: 'مانع ارتداد بلاكور أنثى 25 مم - 3/4" (EGIC BR)', price: 644.5 },
 
-      // سمارت هوم إيجيك (Smart Home EGIC)
+      // سمارت هوم إيجيك
       { name: 'كوع سمارت هوم 90° أبيض (EGIC)', price: 16.25 },
       { name: 'كوع سمارت هوم 45° أبيض (EGIC)', price: 16.75 },
       { name: 'شحم مواسير سمارت هوم 150 مل (EGIC)', price: 96 },
@@ -516,6 +572,14 @@
     let histFilter = 'all';
     const saveDB = () => { try { localStorage.setItem(DB_KEY, JSON.stringify(state)); } catch (e) {} };
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function openSection(id) {
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       const el = document.getElementById(id);
@@ -542,6 +606,9 @@
         document.querySelectorAll('[data-hf]').forEach(b => b.classList.toggle('active', b === hf));
         renderHistory();
       }
+      if (!e.target.closest('.combo-wrap')) {
+        document.querySelectorAll('.combo-list.open').forEach(el => el.classList.remove('open'));
+      }
     });
 
     function updatePreview(type) {
@@ -551,12 +618,46 @@
       document.getElementById(isLabor ? 'laborPreview' : 'matPreview').value = (q * p).toLocaleString();
     }
 
-    function fillCatalogPrice(type) {
-      const isLabor = type === 'labor';
-      const val = document.getElementById(isLabor ? 'laborItem' : 'matItem').value.trim();
-      const hit = state.catalog.find(c => c.name === val);
-      if (hit) document.getElementById(isLabor ? 'laborPrice' : 'matPrice').value = hit.price;
-      updatePreview(type);
+    function bindCombo(inputId, listId, priceId, previewType) {
+      const input = document.getElementById(inputId);
+      const list = document.getElementById(listId);
+      if (!input || !list) return;
+
+      function renderOptions() {
+        const q = input.value.trim().toLowerCase();
+        const matches = state.catalog
+          .filter(c => !q || c.name.toLowerCase().includes(q))
+          .slice(0, 35);
+
+        if (!matches.length) {
+          list.innerHTML = '<div class="combo-item"><span>لا توجد نتائج مطابقة</span></div>';
+          list.classList.add('open');
+          return;
+        }
+
+        list.innerHTML = matches.map(c => `
+          <button type="button" class="combo-item" data-name="${escapeHtml(c.name)}" data-price="${c.price}">
+            <span>${escapeHtml(c.name)}</span>
+            <span class="combo-price">${Number(c.price).toLocaleString()} ج.م</span>
+          </button>
+        `).join('');
+        list.classList.add('open');
+      }
+
+      input.addEventListener('focus', renderOptions);
+      input.addEventListener('input', () => {
+        renderOptions();
+        if (previewType) updatePreview(previewType);
+      });
+
+      list.addEventListener('click', (e) => {
+        const btn = e.target.closest('.combo-item[data-name]');
+        if (!btn) return;
+        input.value = btn.dataset.name;
+        if (priceId) document.getElementById(priceId).value = btn.dataset.price;
+        list.classList.remove('open');
+        if (previewType) updatePreview(previewType);
+      });
     }
 
     function addLine(type) {
@@ -622,9 +723,9 @@
       const mSum = state.draft.materials.reduce((s, x) => s + x.qty * x.price, 0);
       const total = lSum + mSum;
       const paid = state.draft.paid || 0;
-      const rows = (arr) => arr.length ? arr.map((x, i) => `<tr><td>${i+1}</td><td>${x.name}</td><td>${x.qty}</td><td>${x.price}</td><td>${x.qty*x.price}</td></tr>`).join('') : '<tr><td colspan="5">لا توجد بنود</td></tr>';
+      const rows = (arr) => arr.length ? arr.map((x, i) => `<tr><td>${i+1}</td><td>${escapeHtml(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${x.qty*x.price}</td></tr>`).join('') : '<tr><td colspan="5">لا توجد بنود</td></tr>';
       document.getElementById('printArea').innerHTML = `
-        <h2>${state.settings.bizName} للسباكة — العميل: ${state.draft.customer || 'عميل'}</h2>
+        <h2>${escapeHtml(state.settings.bizName)} للسباكة — العميل: ${escapeHtml(state.draft.customer || 'عميل')}</h2>
         <h3>فاتورة المصنعية</h3><table><thead><tr><th>م</th><th>البيان</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>${rows(state.draft.labor)}</tbody></table>
         <h3>فاتورة الخامات</h3><table><thead><tr><th>م</th><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>${rows(state.draft.materials)}</tbody></table>
         <p><strong>الإجمالي:</strong> ${total.toLocaleString()} | <strong>المدفوع:</strong> ${paid.toLocaleString()} | <strong>المتبقي:</strong> ${Math.max(0, total-paid).toLocaleString()}</p>
@@ -660,7 +761,7 @@
       const map = { done: ['تم التنفيذ','st-done'], soon: ['قادمة','st-soon'], sched: ['مجدول','st-sched'] };
       document.getElementById('apptCards').innerHTML = list.map(a => {
         const [lbl, cls] = map[a.status] || map.soon;
-        return `<div class="item-card"><div><strong>${a.name}</strong><div>${a.phone || ''} • ${a.service}</div><small>${a.date}</small></div><span class="badge ${cls}" onclick="cycleAppt(${a.id})">${lbl}</span></div>`;
+        return `<div class="item-card"><div><strong>${escapeHtml(a.name)}</strong><div>${escapeHtml(a.phone || '')} • ${escapeHtml(a.service)}</div><small>${escapeHtml(a.date)}</small></div><span class="badge ${cls}" onclick="cycleAppt(${a.id})">${lbl}</span></div>`;
       }).join('') || '<div class="card">لا توجد مواعيد مطابقة</div>';
       document.getElementById('apptTotalCount').textContent = state.appointments.length;
       document.getElementById('statAppts').textContent = state.appointments.filter(a => a.status !== 'done').length;
@@ -676,7 +777,7 @@
       });
       document.getElementById('historyCards').innerHTML = list.map(inv => `
         <div class="item-card">
-          <div><strong>${inv.customer}</strong><div>${inv.date} • متبقي: ${inv.due.toLocaleString()}</div></div>
+          <div><strong>${escapeHtml(inv.customer)}</strong><div>${escapeHtml(inv.date)} • متبقي: ${inv.due.toLocaleString()}</div></div>
           <button type="button" class="flt-btn active" onclick="restoreInv(${inv.id})">${inv.total.toLocaleString()} ج.م</button>
         </div>
       `).join('') || '<div class="card">لا توجد فواتير محفوظة</div>';
@@ -711,11 +812,10 @@
     }
 
     function renderCatalog() {
-      document.getElementById('catalogList').innerHTML = state.catalog.map(c => `<option value="${c.name}"></option>`).join('');
       const q = (document.getElementById('catSearch').value || '').trim().toLowerCase();
       const rows = state.catalog.map((c, idx) => ({ c, idx })).filter(x => x.c.name.toLowerCase().includes(q));
       document.getElementById('catBody').innerHTML = rows.map(x => `
-        <tr><td class="name-col">${x.c.name}</td><td>${Number(x.c.price).toLocaleString()}</td><td><button type="button" class="del-ico" onclick="delCatalogItem(${x.idx})">🗑️</button></td></tr>
+        <tr><td class="name-col">${escapeHtml(x.c.name)}</td><td>${Number(x.c.price).toLocaleString()}</td><td><button type="button" class="del-ico" onclick="delCatalogItem(${x.idx})">🗑️</button></td></tr>
       `).join('');
     }
 
@@ -744,14 +844,14 @@
       pl.href = `tel:${state.settings.phone || '01126279723'}`;
 
       const clients = [...new Set(state.invoices.map(x => x.customer).concat(state.appointments.map(x => x.name)).filter(Boolean))];
-      document.getElementById('clientsList').innerHTML = clients.map(c => `<option value="${c}"></option>`).join('');
+      document.getElementById('clientsList').innerHTML = clients.map(c => `<option value="${escapeHtml(c)}"></option>`).join('');
 
       document.getElementById('invCustomer').value = state.draft.customer || '';
       document.getElementById('matCustomer').value = state.draft.customer || '';
       document.getElementById('invPaid').value = state.draft.paid || '';
 
-      document.getElementById('laborBody').innerHTML = state.draft.labor.map((x, i) => `<tr><td>${i+1}</td><td class="name-col">${x.name}</td><td>${x.qty}</td><td>${Number(x.price).toLocaleString()}</td><td>${(x.qty*x.price).toLocaleString()}</td><td><button type="button" class="del-ico" onclick="delLine('labor',${i})">🗑️</button></td></tr>`).join('');
-      document.getElementById('matBody').innerHTML = state.draft.materials.map((x, i) => `<tr><td>${i+1}</td><td class="name-col">${x.name}</td><td>${x.qty}</td><td>${Number(x.price).toLocaleString()}</td><td>${(x.qty*x.price).toLocaleString()}</td><td><button type="button" class="del-ico" onclick="delLine('mat',${i})">🗑️</button></td></tr>`).join('');
+      document.getElementById('laborBody').innerHTML = state.draft.labor.map((x, i) => `<tr><td>${i+1}</td><td class="name-col">${escapeHtml(x.name)}</td><td>${x.qty}</td><td>${Number(x.price).toLocaleString()}</td><td>${(x.qty*x.price).toLocaleString()}</td><td><button type="button" class="del-ico" onclick="delLine('labor',${i})">🗑️</button></td></tr>`).join('');
+      document.getElementById('matBody').innerHTML = state.draft.materials.map((x, i) => `<tr><td>${i+1}</td><td class="name-col">${escapeHtml(x.name)}</td><td>${x.qty}</td><td>${Number(x.price).toLocaleString()}</td><td>${(x.qty*x.price).toLocaleString()}</td><td><button type="button" class="del-ico" onclick="delLine('mat',${i})">🗑️</button></td></tr>`).join('');
 
       renderCatalog();
       recalc();
@@ -771,19 +871,18 @@
     document.getElementById('invCustomer').addEventListener('input', e => { state.draft.customer = e.target.value; saveDB(); });
     document.getElementById('matCustomer').addEventListener('input', e => { state.draft.customer = e.target.value; saveDB(); });
 
-    document.getElementById('laborItem').addEventListener('change', () => fillCatalogPrice('labor'));
-    document.getElementById('laborItem').addEventListener('input', () => fillCatalogPrice('labor'));
     document.getElementById('laborQty').addEventListener('input', () => updatePreview('labor'));
     document.getElementById('laborPrice').addEventListener('input', () => updatePreview('labor'));
-
-    document.getElementById('matItem').addEventListener('change', () => fillCatalogPrice('mat'));
-    document.getElementById('matItem').addEventListener('input', () => fillCatalogPrice('mat'));
     document.getElementById('matQty').addEventListener('input', () => updatePreview('mat'));
     document.getElementById('matPrice').addEventListener('input', () => updatePreview('mat'));
 
     document.getElementById('apptSearch').addEventListener('input', renderAppts);
     document.getElementById('histSearch').addEventListener('input', renderHistory);
     document.getElementById('catSearch').addEventListener('input', renderCatalog);
+
+    bindCombo('matItem', 'matCombo', 'matPrice', 'mat');
+    bindCombo('laborItem', 'laborCombo', 'laborPrice', 'labor');
+    bindCombo('apptService', 'apptCombo', null, null);
 
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
     renderAll();
