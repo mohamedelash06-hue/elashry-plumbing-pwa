@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#072252" />
   <link rel="manifest" href="manifest.json" />
   <title>العشري للسباكة</title>
@@ -24,16 +24,13 @@
     body {
       background: linear-gradient(180deg, var(--bg-a) 0%, var(--bg-b) 55%, #dfeaf8 100%);
       color: var(--text);
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 72px;
+      padding-bottom: 76px;
     }
 
-    /* بانر الرئيسية */
     .hero {
       background: radial-gradient(circle at 82% 25%, #1e73d8 0%, #0b3c82 55%, var(--navy-900) 100%);
       color: #fff;
-      padding: 16px 16px 26px;
+      padding: 16px 16px 24px;
       border-bottom-left-radius: 32px;
       border-bottom-right-radius: 32px;
       border-bottom: 5px solid var(--gold);
@@ -52,19 +49,18 @@
       width: auto;
       cursor: pointer;
     }
-    .hero h1 { margin: 6px 0 0; font-size: clamp(2rem, 8vw, 2.7rem); font-weight: 900; text-shadow: 0 3px 10px rgba(0,0,0,0.45); }
+    .hero h1 { margin: 6px 0 0; font-size: 2.2rem; font-weight: 900; text-shadow: 0 3px 10px rgba(0,0,0,0.45); }
     .hero .sub {
-      display: inline-block; color: var(--gold); font-size: clamp(1.5rem, 6vw, 2rem); font-weight: 900;
+      display: inline-block; color: var(--gold); font-size: 1.65rem; font-weight: 900;
       border-bottom: 3px solid var(--gold); padding: 0 16px 4px; border-radius: 0 0 18px 18px;
     }
-    .hero p { margin: 8px 0 0; font-size: 1rem; opacity: 0.95; }
+    .hero p { margin: 8px 0 0; font-size: 0.98rem; opacity: 0.95; }
 
-    /* هيدر الصفحات الداخلية */
     .sub-header {
       display: none;
       background: linear-gradient(90deg, var(--navy-900) 0%, var(--blue-600) 55%, var(--navy-800) 100%);
       color: #fff;
-      padding: 12px 14px 18px;
+      padding: 12px 14px 16px;
       border-bottom-left-radius: 26px;
       border-bottom-right-radius: 26px;
       border-bottom: 4px solid var(--gold);
@@ -74,44 +70,35 @@
     }
     body.in-sub .hero { display: none; }
     body.in-sub .sub-header { display: flex; }
-    .brand-mini { font-weight: 900; font-size: 1.35rem; line-height: 1.05; }
-    .brand-mini span { color: var(--gold); font-size: 1rem; display: block; }
+    .brand-mini { font-weight: 900; font-size: 1.3rem; line-height: 1.05; }
+    .brand-mini span { color: var(--gold); font-size: 0.98rem; display: block; }
     .nav-mini { display: flex; gap: 10px; }
     .nav-mini button {
       width: 48px; height: 48px; border-radius: 50%; padding: 0;
       background: rgba(255,255,255,0.2); border: 2px solid #fff; font-size: 1.25rem; color: #fff; cursor: pointer;
     }
 
-    main {
-      flex: 1;
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 16px 14px 10px;
-      display: flex;
-      flex-direction: column;
-    }
-    .section { display: none; flex: 1; }
-    .section.active { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    main { width: 100%; max-width: 760px; margin: 0 auto; padding: 14px 12px; }
+    .section { display: none; }
+    .section.active { display: block; }
 
-    /* شبكة 6 بطاقات كبيرة */
+    /* شبكة 6 بطاقات متناسقة */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      flex: 1;
-      align-content: stretch;
+      gap: 12px;
+      margin-bottom: 16px;
     }
-    @media (min-width: 680px) {
+    @media (min-width: 640px) {
       .menu-grid { grid-template-columns: repeat(3, 1fr); }
     }
     .tile {
       width: 100%;
-      min-height: 158px;
+      height: 152px;
       background: linear-gradient(180deg, #ffffff 0%, #e8f1fc 100%);
       border: 2px solid #bdd3ee;
-      border-radius: 24px;
-      padding: 14px 10px 12px;
+      border-radius: 22px;
+      padding: 12px 10px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -120,119 +107,116 @@
       cursor: pointer;
     }
     .tile:active { transform: scale(0.98); }
-    .tile-ico { font-size: 3.1rem; line-height: 1.1; }
+    .tile-ico { font-size: 2.9rem; line-height: 1; }
     .tile-lbl {
       width: 100%;
       text-align: center;
       background: linear-gradient(180deg, #175cb3 0%, #062457 100%);
       color: #fff;
       font-weight: 900;
-      font-size: 1.05rem;
-      padding: 10px 8px;
-      border-radius: 16px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+      font-size: 1rem;
+      padding: 9px 6px;
+      border-radius: 14px;
     }
 
-    /* ملخص اليوم */
     .today-box {
       background: rgba(255,255,255,0.96);
       border: 2px solid #bdd3ee;
-      border-radius: 26px;
-      padding: 0 12px 16px;
+      border-radius: 24px;
+      padding: 0 12px 14px;
       box-shadow: 0 6px 16px rgba(8, 45, 107, 0.1);
     }
     .today-tag {
-      display: block; width: fit-content; margin: -16px auto 12px;
+      display: block; width: fit-content; margin: -15px auto 12px;
       background: linear-gradient(180deg, #175cb3 0%, #062457 100%);
-      color: #fff; font-weight: 900; font-size: 1rem; padding: 7px 28px; border-radius: 999px;
+      color: #fff; font-weight: 900; font-size: 0.98rem; padding: 6px 26px; border-radius: 999px;
       border: 2px solid #fff;
     }
     .kpi-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; text-align: center; }
     @media (min-width: 600px) { .kpi-row { grid-template-columns: repeat(4, 1fr); } }
     .kpi-cell { background: #f5f9fe; border: 1px solid #dce8f6; border-radius: 16px; padding: 10px 6px; }
-    .kpi-ico { font-size: 1.5rem; }
-    .kpi-t { font-size: 0.92rem; font-weight: 800; color: var(--text); margin-top: 2px; }
-    .kpi-n { font-size: 1.25rem; font-weight: 900; margin-top: 3px; }
+    .kpi-ico { font-size: 1.4rem; }
+    .kpi-t { font-size: 0.9rem; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .kpi-n { font-size: 1.2rem; font-weight: 900; margin-top: 3px; }
     .kpi-n.g { color: var(--green); }
     .kpi-n.b { color: var(--blue-600); }
 
-    /* عناوين وألواح الأقسام */
     .pill-title {
       display: flex; align-items: center; justify-content: center; gap: 10px;
       width: fit-content; margin: 0 auto 12px;
       background: linear-gradient(180deg, #175cb3 0%, #062457 100%);
-      color: #fff; font-weight: 900; font-size: 1.2rem;
-      padding: 9px 28px; border-radius: 999px;
+      color: #fff; font-weight: 900; font-size: 1.15rem;
+      padding: 9px 26px; border-radius: 999px;
       border-bottom: 3px solid var(--gold);
     }
     .panel {
-      background: rgba(255,255,255,0.95);
+      background: rgba(255,255,255,0.96);
       border: 2px solid var(--border);
-      border-radius: 22px;
-      padding: 14px;
+      border-radius: 20px;
+      padding: 12px;
       margin-bottom: 12px;
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px; }
-    .field label { display: block; font-weight: 800; font-size: 0.92rem; margin-bottom: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .field label { display: block; font-weight: 800; font-size: 0.9rem; margin-bottom: 4px; }
     input, select, textarea, button {
-      width: 100%; padding: 11px 12px; border-radius: 12px;
-      border: 1.5px solid #9bbbe0; font-size: 1rem; font-weight: 700; color: var(--text); background: #fff;
+      width: 100%; padding: 10px 11px; border-radius: 12px;
+      border: 1.5px solid #9bbbe0; font-size: 0.96rem; font-weight: 700; color: var(--text); background: #fff;
     }
-    textarea { min-height: 84px; resize: vertical; }
+    textarea { min-height: 78px; resize: vertical; }
 
-    .quick-entry { border: 2px solid var(--blue-600); border-radius: 18px; overflow: hidden; background: #fff; margin-bottom: 10px; }
-    .qe-head, .qe-body { display: grid; grid-template-columns: 52px 2fr 0.9fr 1fr 1.1fr; }
-    .qe-head div { background: var(--navy-800); color: #fff; padding: 8px 4px; text-align: center; font-weight: 800; font-size: 0.85rem; border-left: 1px solid rgba(255,255,255,0.2); }
+    .quick-entry { border: 2px solid var(--blue-600); border-radius: 16px; overflow: hidden; background: #fff; margin-bottom: 10px; }
+    .qe-head, .qe-body { display: grid; grid-template-columns: 48px 2fr 0.85fr 0.95fr 1fr; }
+    .qe-head div { background: var(--navy-800); color: #fff; padding: 7px 4px; text-align: center; font-weight: 800; font-size: 0.82rem; border-left: 1px solid rgba(255,255,255,0.2); }
     .qe-body div { padding: 6px 4px; border-left: 1px solid #d5e3f4; display: flex; align-items: center; justify-content: center; }
-    .qe-body input { padding: 8px 6px; border-radius: 10px; text-align: center; font-size: 0.95rem; }
+    .qe-body input { padding: 7px 5px; border-radius: 10px; text-align: center; font-size: 0.92rem; }
     .qe-total { background: #cfe4fc; font-weight: 900; width: 100%; height: 100%; display: grid; place-items: center; border-radius: 10px; }
 
     .add-pill-wrap { display: flex; justify-content: center; margin-bottom: 12px; }
     .add-pill {
-      width: auto; min-width: 230px; padding: 12px 28px; border-radius: 999px;
+      width: auto; min-width: 220px; padding: 11px 26px; border-radius: 999px;
       background: linear-gradient(180deg, #1b66c4 0%, #062457 100%);
-      color: #fff; border: 2px solid #fff; font-size: 1.02rem; cursor: pointer;
+      color: #fff; border: 2px solid #fff; font-size: 1rem; cursor: pointer;
     }
 
     .tbl-wrap { border: 2px solid var(--blue-600); border-radius: 16px; overflow-x: auto; background: #fff; margin-bottom: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th { background: var(--navy-800); color: #fff; padding: 9px 6px; border: 1px solid #35639c; text-align: center; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th { background: var(--navy-800); color: #fff; padding: 8px 6px; border: 1px solid #35639c; text-align: center; }
     td { padding: 8px 6px; border: 1px solid #c9dcf2; text-align: center; font-weight: 800; }
-    .del-btn { width: 36px; height: 36px; padding: 0; border-radius: 8px; background: var(--red); color: #fff; border: none; cursor: pointer; }
+    .del-btn { width: 34px; height: 34px; padding: 0; border-radius: 8px; background: var(--red); color: #fff; border: none; cursor: pointer; }
 
     .inv-bottom { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; margin-bottom: 12px; }
     @media (max-width: 720px) { .inv-bottom { grid-template-columns: 1fr; } }
     .sum-stack { display: flex; flex-direction: column; gap: 8px; }
-    .sum-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 14px; border: 2px solid; font-weight: 900; font-size: 1.08rem; }
+    .sum-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 14px; border: 2px solid; font-weight: 900; font-size: 1.05rem; }
     .sum-row.blue { background: #cfe5fc; border-color: #2667b8; }
     .sum-row.green { background: #dcf5e3; border-color: #2c8a4b; color: #125c2c; }
     .sum-row.red { background: #ffd9dc; border-color: #cf3b48; color: #b81d2a; }
     .notes-box { border: 2px solid var(--blue-600); border-radius: 16px; overflow: hidden; background: #fff; }
-    .notes-head { background: var(--navy-800); color: #fff; padding: 7px 12px; font-weight: 800; text-align: center; }
+    .notes-head { background: var(--navy-800); color: #fff; padding: 6px 12px; font-weight: 800; text-align: center; }
     .notes-box textarea { border: none; border-radius: 0; }
 
-    .action-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .action-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
     @media (min-width: 640px) { .action-bar { grid-template-columns: repeat(4, 1fr); } }
-    .action-bar button { padding: 12px 10px; font-size: 1rem; border: 2px solid #fff; cursor: pointer; color: #fff; }
+    .action-bar button { padding: 11px 10px; font-size: 0.96rem; border: 2px solid #fff; cursor: pointer; color: #fff; }
     .btn-cancel { background: linear-gradient(180deg, #ff9d00 0%, #d96b00 100%); }
     .btn-save { background: linear-gradient(180deg, #1b66c4 0%, #062457 100%); }
     .btn-share { background: linear-gradient(180deg, #249e57 0%, #115e31 100%); }
     .btn-print { background: linear-gradient(180deg, #283f5c 0%, #0d1d33 100%); }
 
-    .badge-st { padding: 5px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; display: inline-block; cursor: pointer; }
+    .badge-st { padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; display: inline-block; cursor: pointer; }
     .st-done { background: #b7f0c8; color: #0e632b; border: 1px solid #359e56; }
     .st-soon { background: #ffe58f; color: #8a5300; border: 1px solid #d49b00; }
     .st-sched { background: #d6e4ff; color: #1d39c4; border: 1px solid #597ef7; }
-    .ico-btn { width: 36px; height: 36px; padding: 0; border-radius: 8px; border: none; color: #fff; background: #145cb8; cursor: pointer; }
+    .ico-btn { width: 34px; height: 34px; padding: 0; border-radius: 8px; border: none; color: #fff; background: #145cb8; cursor: pointer; }
 
     .footer-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
       background: linear-gradient(90deg, var(--navy-900) 0%, var(--blue-600) 50%, var(--navy-900) 100%);
       color: #fff; border-top: 3px solid var(--gold);
       border-top-left-radius: 22px; border-top-right-radius: 22px;
-      padding: 13px 16px calc(13px + env(safe-area-inset-bottom));
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      font-weight: 900; font-size: 1rem;
+      font-weight: 900; font-size: 0.96rem;
     }
     .footer-bar a { color: #fff; text-decoration: none; }
     .footer-bar .gold { color: var(--gold); font-style: italic; }
@@ -249,7 +233,7 @@
 <body>
   <header class="hero">
     <div class="hero-bar">
-      <button type="button" class="chip" onclick="openSection('home')">🏠 الرئيسية</button>
+      <button type="button" class="chip" data-go="home">🏠 الرئيسية</button>
       <span class="chip" id="netBadge">أوفلاين جاهز</span>
     </div>
     <h1 id="heroTitle">العشري</h1>
@@ -260,20 +244,20 @@
   <header class="sub-header">
     <div class="brand-mini" id="subBrand">العشري<span>للسباكة</span></div>
     <div class="nav-mini">
-      <button type="button" title="رجوع" onclick="openSection('home')">⬅️</button>
-      <button type="button" title="الرئيسية" onclick="openSection('home')">🏠</button>
+      <button type="button" title="رجوع" data-go="home">⬅️</button>
+      <button type="button" title="الرئيسية" data-go="home">🏠</button>
     </div>
   </header>
 
   <main>
     <section id="home" class="section active">
       <div class="menu-grid">
-        <button type="button" class="tile" onclick="openSection('settings')"><div class="tile-ico">⚙️</div><div class="tile-lbl">الإعدادات</div></button>
-        <button type="button" class="tile" onclick="openSection('history')"><div class="tile-ico">📋</div><div class="tile-lbl">السجل</div></button>
-        <button type="button" class="tile" onclick="openSection('materials')"><div class="tile-ico">🧾</div><div class="tile-lbl">فاتورة الخامات</div></button>
-        <button type="button" class="tile" onclick="openSection('appointments')"><div class="tile-ico">📅</div><div class="tile-lbl">مواعيد العملاء</div></button>
-        <button type="button" class="tile" onclick="openSection('labor')"><div class="tile-ico">🧑‍🔧</div><div class="tile-lbl">فاتورة المصنعية</div></button>
-        <button type="button" class="tile" onclick="openSection('home')"><div class="tile-ico">🏠</div><div class="tile-lbl">الرئيسية</div></button>
+        <button type="button" class="tile" data-go="settings"><div class="tile-ico">⚙️</div><div class="tile-lbl">الإعدادات</div></button>
+        <button type="button" class="tile" data-go="history"><div class="tile-ico">📋</div><div class="tile-lbl">السجل</div></button>
+        <button type="button" class="tile" data-go="materials"><div class="tile-ico">🧾</div><div class="tile-lbl">فاتورة الخامات</div></button>
+        <button type="button" class="tile" data-go="appointments"><div class="tile-ico">📅</div><div class="tile-lbl">مواعيد العملاء</div></button>
+        <button type="button" class="tile" data-go="labor"><div class="tile-ico">🧑‍🔧</div><div class="tile-lbl">فاتورة المصنعية</div></button>
+        <button type="button" class="tile" data-go="home"><div class="tile-ico">🏠</div><div class="tile-lbl">الرئيسية</div></button>
       </div>
 
       <div class="today-box">
@@ -288,174 +272,164 @@
     </section>
 
     <section id="labor" class="section">
-      <div>
-        <div class="pill-title">🧑‍🔧 فاتورة المصنعية</div>
-        <div class="panel">
-          <div class="grid-2">
-            <div class="field"><label>اسم العميل</label><input id="invCustomer" list="clientsList" placeholder="أحمد محمد علي" oninput="syncMeta()" /></div>
-            <div class="field"><label>التاريخ</label><input id="invDate" type="date" oninput="syncMeta()" /></div>
-            <div class="field"><label>رقم الهاتف</label><input id="invPhone" placeholder="01012345678" oninput="syncMeta()" /></div>
-            <div class="field"><label>المدفوع</label><input id="invPaid" type="number" min="0" placeholder="0" oninput="recalc()" /></div>
-          </div>
+      <div class="pill-title">🧑‍🔧 فاتورة المصنعية</div>
+      <div class="panel">
+        <div class="grid-2">
+          <div class="field"><label>اسم العميل</label><input id="invCustomer" list="clientsList" placeholder="أحمد محمد علي" /></div>
+          <div class="field"><label>التاريخ</label><input id="invDate" type="date" /></div>
+          <div class="field"><label>رقم الهاتف</label><input id="invPhone" placeholder="01012345678" /></div>
+          <div class="field"><label>المدفوع</label><input id="invPaid" type="number" min="0" placeholder="0" /></div>
+        </div>
 
-          <div class="quick-entry no-print">
-            <div class="qe-head"><div></div><div>نوع العمل</div><div>الكمية</div><div>سعر الوحدة</div><div>الإجمالي</div></div>
-            <div class="qe-body">
-              <div><button type="button" class="del-btn" onclick="clearEntry('labor')">🗑️</button></div>
-              <div><input id="laborItem" list="catalogList" placeholder="تركيب خلاط مطبخ" onchange="fillPrice('labor')" oninput="previewEntry('labor')" /></div>
-              <div><input id="laborQty" type="number" min="1" value="1" oninput="previewEntry('labor')" /></div>
-              <div><input id="laborPrice" type="number" min="0" placeholder="500" oninput="previewEntry('labor')" /></div>
-              <div><span class="qe-total" id="laborPreview">0</span></div>
-            </div>
+        <div class="quick-entry no-print">
+          <div class="qe-head"><div></div><div>نوع العمل</div><div>الكمية</div><div>سعر الوحدة</div><div>الإجمالي</div></div>
+          <div class="qe-body">
+            <div><button type="button" class="del-btn" onclick="clearEntry('labor')">🗑️</button></div>
+            <div><input id="laborItem" list="catalogList" placeholder="تركيب خلاط مطبخ" /></div>
+            <div><input id="laborQty" type="number" min="1" value="1" /></div>
+            <div><input id="laborPrice" type="number" min="0" placeholder="500" /></div>
+            <div><span class="qe-total" id="laborPreview">0</span></div>
           </div>
-          <div class="add-pill-wrap no-print"><button type="button" class="add-pill" onclick="addLine('labor')">➕ إضافة بند جديد</button></div>
+        </div>
+        <div class="add-pill-wrap no-print"><button type="button" class="add-pill" onclick="addLine('labor')">➕ إضافة بند جديد</button></div>
 
-          <div class="tbl-wrap">
-            <table>
-              <thead><tr><th>م</th><th>نوع العمل</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th class="no-print">حذف</th></tr></thead>
-              <tbody id="laborTable"></tbody>
-            </table>
-          </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>م</th><th>نوع العمل</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th class="no-print">حذف</th></tr></thead>
+            <tbody id="laborTable"></tbody>
+          </table>
+        </div>
 
-          <div class="inv-bottom">
-            <div class="sum-stack">
-              <div class="sum-row blue"><span>🪙 إجمالي المصنعية</span><strong id="laborTotal">0</strong></div>
-              <div class="sum-row green"><span>💵 المدفوع</span><strong id="laborPaidMirror">0</strong></div>
-              <div class="sum-row red"><span>💰 المتبقي</span><strong id="laborDueMirror">0</strong></div>
-            </div>
-            <div class="notes-box">
-              <div class="notes-head">✏️ ملاحظات</div>
-              <textarea id="invNotes" placeholder="أضف ملاحظات إن وجدت ..." oninput="syncMeta()"></textarea>
-            </div>
+        <div class="inv-bottom">
+          <div class="sum-stack">
+            <div class="sum-row blue"><span>🪙 إجمالي المصنعية</span><strong id="laborTotal">0</strong></div>
+            <div class="sum-row green"><span>💵 المدفوع</span><strong id="laborPaidMirror">0</strong></div>
+            <div class="sum-row red"><span>💰 المتبقي</span><strong id="laborDueMirror">0</strong></div>
           </div>
+          <div class="notes-box">
+            <div class="notes-head">✏️ ملاحظات</div>
+            <textarea id="invNotes" placeholder="أضف ملاحظات إن وجدت ..."></textarea>
+          </div>
+        </div>
 
-          <div class="action-bar no-print">
-            <button type="button" class="btn-cancel" onclick="clearDraft()">✖️ إلغاء</button>
-            <button type="button" class="btn-save" onclick="saveInvoice()">💾 حفظ</button>
-            <button type="button" class="btn-share" onclick="shareInvoice()">🔗 مشاركة</button>
-            <button type="button" class="btn-print" onclick="printFullInvoice()">🖨️ طباعة</button>
-          </div>
+        <div class="action-bar no-print">
+          <button type="button" class="btn-cancel" onclick="clearDraft()">✖️ إلغاء</button>
+          <button type="button" class="btn-save" onclick="saveInvoice()">💾 حفظ</button>
+          <button type="button" class="btn-share" onclick="shareInvoice()">🔗 مشاركة</button>
+          <button type="button" class="btn-print" onclick="printFullInvoice()">🖨️ طباعة</button>
         </div>
       </div>
     </section>
 
     <section id="materials" class="section">
-      <div>
-        <div class="pill-title">🧾 فاتورة الخامات</div>
-        <div class="panel">
-          <div class="quick-entry no-print">
-            <div class="qe-head"><div></div><div>الصنف</div><div>الكمية</div><div>سعر الوحدة</div><div>الإجمالي</div></div>
-            <div class="qe-body">
-              <div><button type="button" class="del-btn" onclick="clearEntry('mat')">🗑️</button></div>
-              <div><input id="matItem" list="catalogList" placeholder="ماسورة مياه 1/2&quot;" onchange="fillPrice('mat')" oninput="previewEntry('mat')" /></div>
-              <div><input id="matQty" type="number" min="1" value="1" oninput="previewEntry('mat')" /></div>
-              <div><input id="matPrice" type="number" min="0" placeholder="35" oninput="previewEntry('mat')" /></div>
-              <div><span class="qe-total" id="matPreview">0</span></div>
-            </div>
+      <div class="pill-title">🧾 فاتورة الخامات</div>
+      <div class="panel">
+        <div class="quick-entry no-print">
+          <div class="qe-head"><div></div><div>الصنف</div><div>الكمية</div><div>سعر الوحدة</div><div>الإجمالي</div></div>
+          <div class="qe-body">
+            <div><button type="button" class="del-btn" onclick="clearEntry('mat')">🗑️</button></div>
+            <div><input id="matItem" list="catalogList" placeholder='ماسورة مياه 1/2"' /></div>
+            <div><input id="matQty" type="number" min="1" value="1" /></div>
+            <div><input id="matPrice" type="number" min="0" placeholder="35" /></div>
+            <div><span class="qe-total" id="matPreview">0</span></div>
           </div>
-          <div class="add-pill-wrap no-print"><button type="button" class="add-pill" onclick="addLine('mat')">➕ إضافة صنف جديد</button></div>
+        </div>
+        <div class="add-pill-wrap no-print"><button type="button" class="add-pill" onclick="addLine('mat')">➕ إضافة صنف جديد</button></div>
 
-          <div class="tbl-wrap">
-            <table>
-              <thead><tr><th>م</th><th>الصنف</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th class="no-print">حذف</th></tr></thead>
-              <tbody id="matTable"></tbody>
-            </table>
-          </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>م</th><th>الصنف</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th class="no-print">حذف</th></tr></thead>
+            <tbody id="matTable"></tbody>
+          </table>
+        </div>
 
-          <div class="inv-bottom">
-            <div class="sum-stack">
-              <div class="sum-row blue"><span>🪙 إجمالي الخامات</span><strong id="matTotal">0</strong></div>
-              <div class="sum-row green"><span>💵 المدفوع</span><strong id="matPaidMirror">0</strong></div>
-              <div class="sum-row red"><span>💰 المتبقي</span><strong id="matDueMirror">0</strong></div>
-            </div>
-            <div class="notes-box">
-              <div class="notes-head">✏️ ملاحظات</div>
-              <textarea id="matNotesMirror" placeholder="أضف ملاحظات إن وجدت ..." oninput="syncNotesMirror()"></textarea>
-            </div>
+        <div class="inv-bottom">
+          <div class="sum-stack">
+            <div class="sum-row blue"><span>🪙 إجمالي الخامات</span><strong id="matTotal">0</strong></div>
+            <div class="sum-row green"><span>💵 المدفوع</span><strong id="matPaidMirror">0</strong></div>
+            <div class="sum-row red"><span>💰 المتبقي</span><strong id="matDueMirror">0</strong></div>
           </div>
+          <div class="notes-box">
+            <div class="notes-head">✏️ ملاحظات</div>
+            <textarea id="matNotesMirror" placeholder="أضف ملاحظات إن وجدت ..."></textarea>
+          </div>
+        </div>
 
-          <div class="action-bar no-print">
-            <button type="button" class="btn-cancel" onclick="clearDraft()">✖️ إلغاء</button>
-            <button type="button" class="btn-save" onclick="saveInvoice()">💾 حفظ</button>
-            <button type="button" class="btn-share" onclick="shareInvoice()">🔗 مشاركة</button>
-            <button type="button" class="btn-print" onclick="printFullInvoice()">🖨️ طباعة</button>
-          </div>
+        <div class="action-bar no-print">
+          <button type="button" class="btn-cancel" onclick="clearDraft()">✖️ إلغاء</button>
+          <button type="button" class="btn-save" onclick="saveInvoice()">💾 حفظ</button>
+          <button type="button" class="btn-share" onclick="shareInvoice()">🔗 مشاركة</button>
+          <button type="button" class="btn-print" onclick="printFullInvoice()">🖨️ طباعة</button>
         </div>
       </div>
     </section>
 
     <section id="appointments" class="section">
-      <div>
-        <div class="pill-title">📅 مواعيد العملاء</div>
-        <div class="panel">
-          <div class="grid-2">
-            <div class="field"><label>اسم العميل</label><input id="apptName" placeholder="أحمد محمد علي" /></div>
-            <div class="field"><label>رقم الهاتف</label><input id="apptPhone" placeholder="01012345678" /></div>
-            <div class="field"><label>العنوان</label><input id="apptAddr" placeholder="الجيزة - شارع التحرير" /></div>
-            <div class="field"><label>نوع الخدمة</label><input id="apptService" list="catalogList" placeholder="تركيب سخان مياه" /></div>
-            <div class="field"><label>موعد الزيارة</label><input id="apptDate" type="date" /></div>
-            <div class="field"><label>ملاحظات</label><input id="apptNote" placeholder="الساعة 5 مساءً" /></div>
-          </div>
-          <div class="add-pill-wrap"><button type="button" class="add-pill" style="background:linear-gradient(180deg,#249e57 0%,#115e31 100%)" onclick="addAppt()">➕ إضافة الموعد</button></div>
+      <div class="pill-title">📅 مواعيد العملاء</div>
+      <div class="panel">
+        <div class="grid-2">
+          <div class="field"><label>اسم العميل</label><input id="apptName" placeholder="أحمد محمد علي" /></div>
+          <div class="field"><label>رقم الهاتف</label><input id="apptPhone" placeholder="01012345678" /></div>
+          <div class="field"><label>العنوان</label><input id="apptAddr" placeholder="الجيزة - شارع التحرير" /></div>
+          <div class="field"><label>نوع الخدمة</label><input id="apptService" list="catalogList" placeholder="تركيب سخان مياه" /></div>
+          <div class="field"><label>موعد الزيارة</label><input id="apptDate" type="date" /></div>
+          <div class="field"><label>ملاحظات</label><input id="apptNote" placeholder="الساعة 5 مساءً" /></div>
         </div>
+        <div class="add-pill-wrap"><button type="button" class="add-pill" style="background:linear-gradient(180deg,#249e57 0%,#115e31 100%)" onclick="addAppt()">➕ إضافة الموعد</button></div>
+      </div>
 
-        <div class="panel">
-          <div class="pill-title" style="font-size:1rem">🗓️ قائمة مواعيد العملاء</div>
-          <div class="tbl-wrap">
-            <table>
-              <thead><tr><th>الموعد</th><th>العميل</th><th>الخدمة</th><th>ملاحظات</th><th>الحالة</th><th class="no-print">إجراء</th></tr></thead>
-              <tbody id="apptTable"></tbody>
-            </table>
-          </div>
-          <div class="action-bar no-print">
-            <button type="button" class="btn-cancel" onclick="openSection('home')">🏠 العودة للرئيسية</button>
-            <button type="button" class="btn-save" onclick="filterAppts('date')">📅 عرض حسب التاريخ</button>
-            <button type="button" class="btn-share" onclick="renderAppts()">🔄 تحديث القائمة</button>
-            <button type="button" class="btn-save" onclick="filterAppts('all')">📋 عرض كل المواعيد</button>
-          </div>
+      <div class="panel">
+        <div class="pill-title" style="font-size:1rem">🗓️ قائمة مواعيد العملاء</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>الموعد</th><th>العميل</th><th>الخدمة</th><th>ملاحظات</th><th>الحالة</th><th class="no-print">إجراء</th></tr></thead>
+            <tbody id="apptTable"></tbody>
+          </table>
+        </div>
+        <div class="action-bar no-print">
+          <button type="button" class="btn-cancel" data-go="home">🏠 العودة للرئيسية</button>
+          <button type="button" class="btn-save" onclick="filterAppts('date')">📅 عرض حسب التاريخ</button>
+          <button type="button" class="btn-share" onclick="renderAppts()">🔄 تحديث القائمة</button>
+          <button type="button" class="btn-save" onclick="filterAppts('all')">📋 عرض كل المواعيد</button>
         </div>
       </div>
     </section>
 
     <section id="history" class="section">
-      <div>
-        <div class="pill-title">📋 السجل</div>
-        <div class="panel">
-          <input id="histSearch" placeholder="ابحث باسم العميل أو رقم الهاتف..." oninput="renderHistory()" style="margin-bottom:10px" />
-          <div class="tbl-wrap">
-            <table>
-              <thead><tr><th>التاريخ</th><th>العميل</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th><th class="no-print">إجراء</th></tr></thead>
-              <tbody id="historyTable"></tbody>
-            </table>
-          </div>
+      <div class="pill-title">📋 السجل</div>
+      <div class="panel">
+        <input id="histSearch" placeholder="ابحث باسم العميل أو رقم الهاتف..." style="margin-bottom:10px" />
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>التاريخ</th><th>العميل</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th><th class="no-print">إجراء</th></tr></thead>
+            <tbody id="historyTable"></tbody>
+          </table>
         </div>
       </div>
     </section>
 
     <section id="settings" class="section">
-      <div>
-        <div class="pill-title">⚙️ الإعدادات</div>
-        <div class="panel">
-          <div class="grid-2">
-            <div class="field"><label>اسم النشاط</label><input id="bizName" /></div>
-            <div class="field"><label>رقم الهاتف</label><input id="bizPhone" /></div>
-          </div>
-          <button type="button" class="btn-save" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+      <div class="pill-title">⚙️ الإعدادات</div>
+      <div class="panel">
+        <div class="grid-2">
+          <div class="field"><label>اسم النشاط</label><input id="bizName" /></div>
+          <div class="field"><label>رقم الهاتف</label><input id="bizPhone" /></div>
         </div>
-        <div class="panel">
-          <div class="grid-2">
-            <div class="field"><label>صنف جديد للكتالوج</label><input id="catName" placeholder="مواسير بلاستيك خضراء بخط برتقالي" /></div>
-            <div class="field"><label>السعر الافتراضي</label><input id="catPrice" type="number" min="0" placeholder="0" /></div>
-          </div>
-          <button type="button" class="btn-share" onclick="addCatalog()" style="margin-bottom:10px">➕ إضافة للكتالوج</button>
-          <div class="tbl-wrap">
-            <table><thead><tr><th>الصنف</th><th>السعر</th><th class="no-print">حذف</th></tr></thead><tbody id="catalogTable"></tbody></table>
-          </div>
+        <button type="button" class="btn-save" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+      </div>
+      <div class="panel">
+        <div class="grid-2">
+          <div class="field"><label>صنف جديد للكتالوج</label><input id="catName" placeholder="مواسير بلاستيك خضراء بخط برتقالي" /></div>
+          <div class="field"><label>السعر الافتراضي</label><input id="catPrice" type="number" min="0" placeholder="0" /></div>
         </div>
-        <div class="action-bar no-print">
-          <button type="button" class="btn-save" onclick="exportBackup()">⬇️ تصدير JSON</button>
-          <button type="button" class="btn-cancel" onclick="clearInvoicesOnly()">🗑️ مسح السجل</button>
+        <button type="button" class="btn-share" onclick="addCatalog()" style="margin-bottom:10px">➕ إضافة للكتالوج</button>
+        <div class="tbl-wrap">
+          <table><thead><tr><th>الصنف</th><th>السعر</th><th class="no-print">حذف</th></tr></thead><tbody id="catalogTable"></tbody></table>
         </div>
+      </div>
+      <div class="action-bar no-print">
+        <button type="button" class="btn-save" onclick="exportBackup()">⬇️ تصدير JSON</button>
+        <button type="button" class="btn-cancel" onclick="clearInvoicesOnly()">🗑️ مسح السجل</button>
       </div>
     </section>
   </main>
@@ -471,11 +445,289 @@
   </footer>
 
   <script>
-    const DB_KEY = 'elashry_plumbing_v3';
+    const DB_KEY = 'elashry_plumbing_v4';
     const defaultCatalog = [
       { name: 'تركيب خلاط مطبخ', price: 500 },
       { name: 'تركيب سخان مياه', price: 800 },
       { name: 'تمديد مواسير', price: 70 },
       { name: 'تركيب طقم حمام', price: 600 },
       { name: 'ماسورة مياه 1/2"', price: 35 },
-      { name: 'كوع 1/2"', price
+      { name: 'كوع 1/2"', price: 12 },
+      { name: 'وصلة 1/2"', price: 15 },
+      { name: 'شريط تفلون', price: 25 }
+    ];
+
+    let state;
+    try { state = JSON.parse(localStorage.getItem(DB_KEY) || 'null'); } catch (e) { state = null; }
+    if (!state) {
+      state = {
+        settings: { bizName: 'العشري', phone: '01126279723' },
+        catalog: defaultCatalog,
+        appointments: [],
+        invoices: [],
+        draft: { customer: '', phone: '', date: new Date().toISOString().slice(0,10), paid: 0, notes: '', labor: [], materials: [] }
+      };
+    }
+
+    let apptFilter = 'all';
+    const saveDB = () => { try { localStorage.setItem(DB_KEY, JSON.stringify(state)); } catch (e) {} };
+
+    function openSection(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+      document.body.classList.toggle('in-sub', id !== 'home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    document.addEventListener('click', (e) => {
+      const goBtn = e.target.closest('[data-go]');
+      if (goBtn) openSection(goBtn.dataset.go);
+    });
+
+    function syncMeta() {
+      state.draft.customer = document.getElementById('invCustomer').value;
+      state.draft.phone = document.getElementById('invPhone').value;
+      state.draft.date = document.getElementById('invDate').value;
+      state.draft.notes = document.getElementById('invNotes').value;
+      document.getElementById('matNotesMirror').value = state.draft.notes;
+      saveDB();
+    }
+
+    function syncNotesMirror() {
+      state.draft.notes = document.getElementById('matNotesMirror').value;
+      document.getElementById('invNotes').value = state.draft.notes;
+      saveDB();
+    }
+
+    function fillPrice(type) {
+      const name = document.getElementById(type === 'labor' ? 'laborItem' : 'matItem').value.trim();
+      const hit = state.catalog.find(c => c.name === name);
+      if (hit) document.getElementById(type === 'labor' ? 'laborPrice' : 'matPrice').value = hit.price;
+      previewEntry(type);
+    }
+
+    function previewEntry(type) {
+      const q = Number(document.getElementById(type === 'labor' ? 'laborQty' : 'matQty').value) || 0;
+      const p = Number(document.getElementById(type === 'labor' ? 'laborPrice' : 'matPrice').value) || 0;
+      document.getElementById(type === 'labor' ? 'laborPreview' : 'matPreview').textContent = (q * p).toLocaleString();
+    }
+
+    function clearEntry(type) {
+      document.getElementById(type === 'labor' ? 'laborItem' : 'matItem').value = '';
+      document.getElementById(type === 'labor' ? 'laborPrice' : 'matPrice').value = '';
+      document.getElementById(type === 'labor' ? 'laborQty' : 'matQty').value = 1;
+      previewEntry(type);
+    }
+
+    function addLine(type) {
+      const isLabor = type === 'labor';
+      const name = document.getElementById(isLabor ? 'laborItem' : 'matItem').value.trim();
+      const qty = Number(document.getElementById(isLabor ? 'laborQty' : 'matQty').value) || 1;
+      const price = Number(document.getElementById(isLabor ? 'laborPrice' : 'matPrice').value) || 0;
+      if (!name) return alert('اختر أو اكتب الصنف أولاً');
+      (isLabor ? state.draft.labor : state.draft.materials).push({ name, qty, price });
+      clearEntry(type); saveDB(); renderAll();
+    }
+
+    function delLine(type, i) { (type === 'labor' ? state.draft.labor : state.draft.materials).splice(i, 1); saveDB(); renderAll(); }
+
+    function recalc() {
+      state.draft.paid = Number(document.getElementById('invPaid').value) || 0;
+      const lSum = state.draft.labor.reduce((s, x) => s + x.qty * x.price, 0);
+      const mSum = state.draft.materials.reduce((s, x) => s + x.qty * x.price, 0);
+      const due = Math.max(0, lSum + mSum - state.draft.paid);
+      document.getElementById('laborTotal').textContent = lSum.toLocaleString();
+      document.getElementById('laborPaidMirror').textContent = state.draft.paid.toLocaleString();
+      document.getElementById('laborDueMirror').textContent = due.toLocaleString();
+      document.getElementById('matTotal').textContent = mSum.toLocaleString();
+      document.getElementById('matPaidMirror').textContent = state.draft.paid.toLocaleString();
+      document.getElementById('matDueMirror').textContent = due.toLocaleString();
+      saveDB();
+    }
+
+    function clearDraft() {
+      if (!confirm('إلغاء البنود الحالية في الفاتورة؟')) return;
+      state.draft = { customer: '', phone: '', date: new Date().toISOString().slice(0,10), paid: 0, notes: '', labor: [], materials: [] };
+      saveDB(); renderAll();
+    }
+
+    function saveInvoice() {
+      const lSum = state.draft.labor.reduce((s, x) => s + x.qty * x.price, 0);
+      const mSum = state.draft.materials.reduce((s, x) => s + x.qty * x.price, 0);
+      const total = lSum + mSum;
+      if (!total) return alert('أضف بنوداً في المصنعية أو الخامات أولاً');
+      state.invoices.unshift({
+        id: Date.now(), date: state.draft.date || new Date().toISOString().slice(0,10),
+        customer: state.draft.customer || 'عميل نقدي', phone: state.draft.phone || '-',
+        paid: state.draft.paid || 0, total, due: Math.max(0, total - (state.draft.paid || 0)),
+        notes: state.draft.notes || '', labor: [...state.draft.labor], materials: [...state.draft.materials]
+      });
+      saveDB(); alert('تم حفظ الفاتورة في السجل'); renderHistory(); renderHome();
+    }
+
+    function shareInvoice() {
+      const lSum = state.draft.labor.reduce((s, x) => s + x.qty * x.price, 0);
+      const mSum = state.draft.materials.reduce((s, x) => s + x.qty * x.price, 0);
+      const total = lSum + mSum;
+      const due = Math.max(0, total - (state.draft.paid || 0));
+      const text = `فاتورة ${state.settings.bizName} للسباكة\nالعميل: ${state.draft.customer || 'عميل'}\nالمصنعية: ${lSum}\nالخامات: ${mSum}\nالإجمالي: ${total}\nالمدفوع: ${state.draft.paid || 0}\nالمتبقي: ${due}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function printFullInvoice() {
+      const lSum = state.draft.labor.reduce((s, x) => s + x.qty * x.price, 0);
+      const mSum = state.draft.materials.reduce((s, x) => s + x.qty * x.price, 0);
+      const total = lSum + mSum;
+      const due = Math.max(0, total - (state.draft.paid || 0));
+      const rows = (arr) => arr.length ? arr.map((x, i) => `<tr><td>${i+1}</td><td>${x.name}</td><td>${x.qty}</td><td>${x.price}</td><td>${x.qty*x.price}</td></tr>`).join('') : '<tr><td colspan="5">لا توجد بنود</td></tr>';
+      document.getElementById('printFullInvoice').innerHTML = `
+        <h2>${state.settings.bizName} للسباكة — العميل: ${state.draft.customer || 'عميل'} — التاريخ: ${state.draft.date || ''}</h2>
+        <h3>أولاً: فاتورة المصنعية</h3><table><thead><tr><th>م</th><th>نوع العمل</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead><tbody>${rows(state.draft.labor)}</tbody></table>
+        <p><strong>إجمالي المصنعية:</strong> ${lSum.toLocaleString()}</p>
+        <h3>ثانياً: فاتورة الخامات</h3><table><thead><tr><th>م</th><th>الصنف</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead><tbody>${rows(state.draft.materials)}</tbody></table>
+        <p><strong>إجمالي الخامات:</strong> ${mSum.toLocaleString()} | <strong>الإجمالي الكلي:</strong> ${total.toLocaleString()} | <strong>المدفوع:</strong> ${(state.draft.paid||0).toLocaleString()} | <strong>المتبقي:</strong> ${due.toLocaleString()}</p>
+      `;
+      window.print();
+    }
+
+    function addAppt() {
+      const name = document.getElementById('apptName').value.trim();
+      const date = document.getElementById('apptDate').value;
+      if (!name || !date) return alert('أدخل اسم العميل وتاريخ الزيارة');
+      state.appointments.push({
+        id: Date.now(), name, phone: document.getElementById('apptPhone').value.trim(),
+        addr: document.getElementById('apptAddr').value.trim(), service: document.getElementById('apptService').value.trim() || 'صيانة',
+        date, note: document.getElementById('apptNote').value.trim(), status: 'sched'
+      });
+      ['apptName','apptPhone','apptAddr','apptService','apptDate','apptNote'].forEach(id => document.getElementById(id).value = '');
+      saveDB(); renderAppts(); renderHome();
+    }
+
+    function cycleStatus(id) {
+      const a = state.appointments.find(x => x.id === id);
+      if (!a) return;
+      const order = ['sched', 'soon', 'done'];
+      a.status = order[(order.indexOf(a.status) + 1) % order.length];
+      saveDB(); renderAppts();
+    }
+
+    function delAppt(id) { state.appointments = state.appointments.filter(x => x.id !== id); saveDB(); renderAppts(); renderHome(); }
+    function filterAppts(mode) { apptFilter = mode; renderAppts(); }
+
+    function renderAppts() {
+      let list = [...state.appointments];
+      if (apptFilter === 'date') list.sort((a,b) => a.date.localeCompare(b.date));
+      const mapSt = { done: ['تم التنفيذ','st-done'], soon: ['قادم','st-soon'], sched: ['محدد','st-sched'] };
+      document.getElementById('apptTable').innerHTML = list.map(a => {
+        const [lbl, cls] = mapSt[a.status] || mapSt.sched;
+        return `<tr><td>${a.date}</td><td>${a.name}</td><td>${a.service}</td><td>${a.note || '-'}</td><td><span class="badge-st ${cls}" onclick="cycleStatus(${a.id})">${lbl}</span></td><td class="no-print"><button type="button" class="ico-btn" onclick="loadApptToInvoice(${a.id})">👁️</button> <button type="button" class="del-btn" onclick="delAppt(${a.id})">🗑️</button></td></tr>`;
+      }).join('');
+    }
+
+    function loadApptToInvoice(id) {
+      const a = state.appointments.find(x => x.id === id);
+      if (!a) return;
+      state.draft.customer = a.name; state.draft.phone = a.phone; state.draft.date = a.date;
+      saveDB(); openSection('labor');
+    }
+
+    function renderHistory() {
+      const q = (document.getElementById('histSearch').value || '').trim().toLowerCase();
+      const rows = state.invoices.filter(x => x.customer.toLowerCase().includes(q) || x.phone.toLowerCase().includes(q));
+      document.getElementById('historyTable').innerHTML = rows.map(inv => `<tr><td>${inv.date}</td><td>${inv.customer}</td><td>${inv.total.toLocaleString()}</td><td>${inv.paid.toLocaleString()}</td><td>${inv.due.toLocaleString()}</td><td class="no-print"><button type="button" class="chip" style="background:var(--navy-800)" onclick="restoreInv(${inv.id})">استرجاع</button></td></tr>`).join('');
+    }
+
+    function restoreInv(id) {
+      const inv = state.invoices.find(x => x.id === id);
+      if (!inv) return;
+      state.draft = { customer: inv.customer, phone: inv.phone, date: inv.date, paid: inv.paid, notes: inv.notes || '', labor: [...inv.labor], materials: [...inv.materials] };
+      saveDB(); openSection('labor');
+    }
+
+    function saveSettings() {
+      state.settings.bizName = document.getElementById('bizName').value.trim() || 'العشري';
+      state.settings.phone = document.getElementById('bizPhone').value.trim() || '01126279723';
+      saveDB(); renderHeader(); alert('تم حفظ الإعدادات');
+    }
+
+    function addCatalog() {
+      const name = document.getElementById('catName').value.trim();
+      const price = Number(document.getElementById('catPrice').value) || 0;
+      if (!name) return;
+      state.catalog.push({ name, price });
+      document.getElementById('catName').value = ''; document.getElementById('catPrice').value = '';
+      saveDB(); renderCatalog();
+    }
+
+    function delCatalog(i) { state.catalog.splice(i, 1); saveDB(); renderCatalog(); }
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'elashry-backup.json'; a.click();
+    }
+    function clearInvoicesOnly() { if (!confirm('مسح سجل الفواتير؟')) return; state.invoices = []; saveDB(); renderHistory(); renderHome(); }
+
+    function renderHeader() {
+      document.getElementById('heroTitle').textContent = state.settings.bizName || 'العشري';
+      document.getElementById('subBrand').innerHTML = `${state.settings.bizName || 'العشري'}<span>للسباكة</span>`;
+      document.getElementById('bizName').value = state.settings.bizName || 'العشري';
+      document.getElementById('bizPhone').value = state.settings.phone || '01126279723';
+      const fp = document.getElementById('footPhone');
+      fp.textContent = `📞 ${state.settings.phone || '01126279723'}`;
+      fp.href = `tel:${state.settings.phone || '01126279723'}`;
+    }
+
+    function renderCatalog() {
+      document.getElementById('catalogList').innerHTML = state.catalog.map(c => `<option value="${c.name}"></option>`).join('');
+      const clients = [...new Set(state.invoices.map(x => x.customer).concat(state.appointments.map(x => x.name)).filter(Boolean))];
+      document.getElementById('clientsList').innerHTML = clients.map(c => `<option value="${c}"></option>`).join('');
+      document.getElementById('catalogTable').innerHTML = state.catalog.map((c, i) => `<tr><td>${c.name}</td><td>${c.price.toLocaleString()}</td><td class="no-print"><button type="button" class="del-btn" onclick="delCatalog(${i})">🗑️</button></td></tr>`).join('');
+    }
+
+    function renderInvoices() {
+      document.getElementById('invCustomer').value = state.draft.customer || '';
+      document.getElementById('invPhone').value = state.draft.phone || '';
+      document.getElementById('invDate').value = state.draft.date || '';
+      document.getElementById('invPaid').value = state.draft.paid || '';
+      document.getElementById('invNotes').value = state.draft.notes || '';
+      document.getElementById('matNotesMirror').value = state.draft.notes || '';
+      document.getElementById('laborTable').innerHTML = state.draft.labor.map((x, i) => `<tr><td>${i+1}</td><td>${x.name}</td><td>${x.qty}</td><td>${x.price.toLocaleString()}</td><td>${(x.qty*x.price).toLocaleString()}</td><td class="no-print"><button type="button" class="del-btn" onclick="delLine('labor',${i})">🗑️</button></td></tr>`).join('');
+      document.getElementById('matTable').innerHTML = state.draft.materials.map((x, i) => `<tr><td>${i+1}</td><td>${x.name}</td><td>${x.qty}</td><td>${x.price.toLocaleString()}</td><td>${(x.qty*x.price).toLocaleString()}</td><td class="no-print"><button type="button" class="del-btn" onclick="delLine('mat',${i})">🗑️</button></td></tr>`).join('');
+      recalc();
+    }
+
+    function renderHome() {
+      const paid = state.invoices.reduce((s, x) => s + x.paid, 0);
+      const due = state.invoices.reduce((s, x) => s + x.due, 0);
+      const today = new Date().toISOString().slice(0,10);
+      document.getElementById('kpiDue').textContent = `${due.toLocaleString()} ج.م`;
+      document.getElementById('kpiPaid').textContent = `${paid.toLocaleString()} ج.م`;
+      document.getElementById('kpiCount').textContent = state.invoices.length;
+      document.getElementById('kpiAppts').textContent = state.appointments.filter(a => a.date === today).length;
+    }
+
+    function renderAll() {
+      try { renderHeader(); renderCatalog(); renderInvoices(); renderAppts(); renderHistory(); renderHome(); } catch (e) {}
+    }
+
+    ['invCustomer','invPhone','invDate','invPaid','invNotes'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', id === 'invPaid' ? recalc : syncMeta);
+    });
+    document.getElementById('matNotesMirror').addEventListener('input', syncNotesMirror);
+    document.getElementById('histSearch').addEventListener('input', renderHistory);
+    ['laborItem','laborQty','laborPrice'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.addEventListener('change', () => fillPrice('labor')); el.addEventListener('input', () => previewEntry('labor')); }
+    });
+    ['matItem','matQty','matPrice'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.addEventListener('change', () => fillPrice('mat')); el.addEventListener('input', () => previewEntry('mat')); }
+    });
+
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    renderAll();
+  </script>
+</body>
+</html>
