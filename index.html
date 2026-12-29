@@ -1,177 +1,313 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <link rel="manifest" href="manifest.json" />
   <title>العشري سباك محترف</title>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/png" href="./launchericon-192x192.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --navy: #0b1f3a;
-      --green: #16a34a;
-      --orange: #f97316;
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --rule: #cbd5e1;
+      --green: #146c43;
+      --bg: #f3f6f9;
+      --card: #ffffff;
+      --border: #dce3ec;
+      --text: #16202a;
+      --muted: #5c6b7a;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Cairo', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px;
-    }
-    .app {
-      max-width: 900px;
-      margin: 0 auto;
-      background: var(--surface);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 78px; }
     header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--green) 100%);
-      color: #fff;
-      padding: 18px 20px;
-      border-bottom: 4px solid var(--orange);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    header h1 { margin: 0; font-size: 20px; font-weight: 900; }
-    header small { opacity: 0.9; font-weight: 600; }
-    .content { padding: 18px; }
-    .controls {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
+    header h1 { margin: 0; font-size: 1.05rem; }
+    header small { opacity: .88; font-size: .78rem; }
+    .badge { background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 999px; font-size: .75rem; }
+    main { max-width: 960px; margin: 14px auto; padding: 0 12px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(11,31,58,.04);
     }
-    button {
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-family: inherit;
-      font-weight: 800;
-      cursor: pointer;
+    .kpi-val { font-size: 1.25rem; font-weight: 700; color: var(--navy); margin-top: 4px; }
+    .kpi-lbl { font-size: .8rem; color: var(--muted); }
+    h2 { margin: 0 0 10px; font-size: 1rem; color: var(--navy); }
+    h3 { margin: 14px 0 6px; font-size: .95rem; color: var(--navy); }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-bottom: 8px; }
+    input, select, textarea, button {
+      width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: .9rem;
     }
-    .btn-add { background: var(--green); color: #fff; }
-    .btn-print { background: var(--navy); color: #fff; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
+    button { cursor: pointer; background: var(--navy); color: #fff; border: none; font-weight: 600; }
+    button.green { background: var(--green); }
+    button.secondary { background: #e9eef3; color: var(--text); }
+    button.small { width: auto; padding: 6px 10px; font-size: .8rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+    th, td { border: 1px solid var(--border); padding: 7px 8px; text-align: right; }
+    th { background: var(--navy); color: #fff; }
+    .summary-box {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
     }
-    th, td {
-      border: 1px solid var(--rule);
-      padding: 10px;
-      text-align: right;
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(6, 1fr); z-index: 30;
     }
-    th { background: var(--navy); color: #fff; font-weight: 800; }
-    input {
-      width: 100%;
-      padding: 7px 9px;
-      border: 1px solid var(--rule);
-      border-radius: 8px;
-      font-family: inherit;
+    .nav button {
+      background: none; color: var(--muted); border-radius: 0; padding: 8px 2px;
+      font-size: .7rem; display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
-    .summary {
-      margin-top: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #f8fafc;
-      border: 1.5px solid var(--navy);
-      border-radius: 10px;
-      padding: 12px 16px;
-      font-weight: 900;
-      font-size: 16px;
+    .nav button.active { color: var(--green); font-weight: 700; background: #f2fbf6; }
+    #printFullInvoice { display: none; }
+    @media print {
+      header, .nav, main, .no-print { display: none !important; }
+      body { background: #fff; padding: 0; margin: 0; }
+      #printFullInvoice {
+        display: block !important;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 12px;
+      }
+      th { background: #eef2f6 !important; color: #000 !important; }
+      th, td { border-color: #666 !important; }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div>
-        <h1>العشري سباك محترف</h1>
-        <small>فاتورة خامات ومصنعية — نسخة جاهزة للتشغيل</small>
-      </div>
-      <span id="status">جاهز</span>
-    </header>
-
-    <div class="content">
-      <div class="controls">
-        <button class="btn-add" type="button" onclick="addRow()">+ إضافة بند</button>
-        <button class="btn-print" type="button" onclick="window.print()">طباعة / حفظ PDF</button>
-      </div>
-
-      <table>
-        <thead>
-          <tr>
-            <th>البيان</th>
-            <th style="width:110px">الكمية</th>
-            <th style="width:140px">السعر</th>
-            <th style="width:140px">الإجمالي</th>
-          </tr>
-        </thead>
-        <tbody id="rows">
-          <tr>
-            <td><input type="text" value="مواسير تأسيس (أخضر بخط برتقالي)"></td>
-            <td><input type="number" value="1" min="0" oninput="calc()"></td>
-            <td><input type="number" value="0" min="0" oninput="calc()"></td>
-            <td class="line-total">0</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="summary">
-        <span>الإجمالي الكلي</span>
-        <span id="grand-total">0</span>
-      </div>
+  <header>
+    <div>
+      <h1 id="hdrBusiness">العشري سباك محترف</h1>
+      <small id="hdrMeta">إدارة السباكة والفواتير والمواعيد</small>
     </div>
-  </div>
+    <span class="badge" id="netStatus">أوفلاين جاهز</span>
+  </header>
+
+  <main>
+    <!-- الرئيسية -->
+    <section id="home" class="section active">
+      <div class="grid-kpi">
+        <div class="card"><div class="kpi-lbl">إجمالي الإيرادات</div><div class="kpi-val" id="kpiRevenue">0</div></div>
+        <div class="card"><div class="kpi-lbl">المستحقات المتبقية</div><div class="kpi-val" id="kpiDue">0</div></div>
+        <div class="card"><div class="kpi-lbl">عدد الفواتير</div><div class="kpi-val" id="kpiInvoices">0</div></div>
+        <div class="card"><div class="kpi-lbl">مواعيد اليوم</div><div class="kpi-val" id="kpiTodayAppts">0</div></div>
+      </div>
+      <div class="card">
+        <h2>ملخص سريع</h2>
+        <div id="homeSummary" class="kpi-lbl">لا توجد بيانات مسجلة بعد.</div>
+      </div>
+    </section>
+
+    <!-- مواعيد العملاء -->
+    <section id="appointments" class="section">
+      <div class="card">
+        <h2>إضافة موعد عميل</h2>
+        <div class="row">
+          <input id="apptName" placeholder="اسم العميل" />
+          <input id="apptPhone" placeholder="رقم الهاتف" />
+          <input id="apptAddress" placeholder="العنوان" />
+        </div>
+        <div class="row">
+          <input id="apptDate" type="date" />
+          <input id="apptService" placeholder="نوع الخدمة (تأسيس، صيانة، سخانات...)" />
+          <button class="green" onclick="addAppointment()">حفظ الموعد</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>قائمة المواعيد</h2>
+        <table>
+          <thead><tr><th>العميل</th><th>الهاتف</th><th>العنوان</th><th>التاريخ</th><th>الخدمة</th><th>إجراء</th></tr></thead>
+          <tbody id="apptTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- فاتورة المصنعية -->
+    <section id="labor" class="section">
+      <div class="card">
+        <h2>فاتورة المصنعية</h2>
+        <div class="row">
+          <input id="invCustomer" placeholder="اسم العميل" oninput="syncInvoiceMeta()" />
+          <input id="invPhone" placeholder="هاتف العميل" oninput="syncInvoiceMeta()" />
+          <input id="invPaid" type="number" min="0" placeholder="المدفوع من العميل" oninput="recalcAll()" />
+        </div>
+        <div class="row no-print">
+          <input id="laborItem" list="catalogList" placeholder="ابحث أو اكتب بند المصنعية..." onchange="applyCatalogPrice('labor')" />
+          <input id="laborQty" type="number" min="1" value="1" placeholder="الكمية" oninput="renderLabor()" />
+          <input id="laborPrice" type="number" min="0" placeholder="السعر" oninput="renderLabor()" />
+          <button class="green" onclick="addLine('labor')">+ إضافة بند</button>
+        </div>
+        <table>
+          <thead><tr><th>البيان</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th><th class="no-print">حذف</th></tr></thead>
+          <tbody id="laborTable"></tbody>
+        </table>
+        <div class="summary-box" style="margin-top:10px">
+          <div>إجمالي المصنعية: <strong id="laborTotal">0</strong></div>
+          <div>إجمالي الخامات: <strong id="materialsTotalMirror">0</strong></div>
+          <div>الإجمالي الكلي: <strong id="grandTotal">0</strong></div>
+          <div>المتبقي: <strong id="remainingDue">0</strong></div>
+        </div>
+        <div class="row no-print" style="margin-top:10px">
+          <button class="green" onclick="saveInvoice()">حفظ الفاتورة في السجل</button>
+          <button onclick="printFullInvoice()">طباعة الفاتورة الكاملة</button>
+          <button class="secondary" onclick="clearCurrentInvoice()">فاتورة جديدة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- فاتورة الخامات -->
+    <section id="materials" class="section">
+      <div class="card">
+        <h2>فاتورة الخامات والمستلزمات</h2>
+        <div class="row no-print">
+          <input id="matItem" list="catalogList" placeholder="ابحث عن خامة (يقترح تلقائياً)..." onchange="applyCatalogPrice('mat')" />
+          <input id="matQty" type="number" min="1" value="1" placeholder="الكمية" oninput="renderMaterials()" />
+          <input id="matPrice" type="number" min="0" placeholder="سعر الشراء" oninput="renderMaterials()" />
+          <button class="green" onclick="addLine('mat')">+ إضافة خامة</button>
+        </div>
+        <table>
+          <thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th><th class="no-print">حذف</th></tr></thead>
+          <tbody id="matTable"></tbody>
+        </table>
+        <div class="summary-box" style="margin-top:10px">
+          <div>إجمالي الخامات: <strong id="matTotal">0</strong></div>
+          <div>إجمالي المصنعية: <strong id="laborTotalMirror">0</strong></div>
+          <div>الإجمالي الكلي: <strong id="grandTotalMirror">0</strong></div>
+          <div>المتبقي: <strong id="remainingDueMirror">0</strong></div>
+        </div>
+        <div class="row no-print" style="margin-top:10px">
+          <button class="green" onclick="saveInvoice()">حفظ الفاتورة في السجل</button>
+          <button onclick="printFullInvoice()">طباعة الفاتورة الكاملة</button>
+          <button class="secondary" onclick="clearCurrentInvoice()">فاتورة جديدة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- السجل -->
+    <section id="history" class="section">
+      <div class="card">
+        <h2>أرشيف الفواتير والعملاء</h2>
+        <input id="searchHistory" placeholder="ابحث باسم العميل أو رقم الهاتف..." oninput="renderHistory()" style="margin-bottom:10px" />
+        <table>
+          <thead><tr><th>العميل</th><th>الهاتف</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th><th class="no-print">إجراء</th></tr></thead>
+          <tbody id="historyTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section id="settings" class="section">
+      <div class="card">
+        <h2>بيانات النشاط التجاري</h2>
+        <div class="row">
+          <input id="bizName" placeholder="اسم النشاط / السباك" />
+          <input id="bizPhone" placeholder="رقم الهاتف" />
+          <button onclick="saveSettings()">حفظ الإعدادات</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>إضافة صنف للكتالوج (للاقتراح التلقائي)</h2>
+        <div class="row">
+          <input id="catName" placeholder="اسم الصنف (مثال: مواسير تأسيس أخضر بخط برتقالي)" />
+          <input id="catPrice" type="number" min="0" placeholder="السعر الافتراضي" />
+          <button class="green" onclick="addCatalogItem()">إضافة للكتالوج</button>
+        </div>
+        <table style="margin-top:10px">
+          <thead><tr><th>الصنف</th><th>السعر</th><th class="no-print">حذف</th></tr></thead>
+          <tbody id="catalogTable"></tbody>
+        </table>
+      </div>
+      <div class="card no-print">
+        <h2>النسخ الاحتياطي</h2>
+        <div class="row">
+          <button class="secondary" onclick="exportBackup()">تصدير نسخة JSON</button>
+          <button class="secondary" onclick="resetAllConfirm()">مسح بيانات الاختبار</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نسخة الطباعة الكاملة (جدول المصنعية + جدول الخامات) -->
+  <div id="printFullInvoice"></div>
+
+  <datalist id="catalogList"></datalist>
+
+  <nav class="nav no-print">
+    <button class="active" data-tab="home" onclick="switchTab('home', this)">الرئيسية</button>
+    <button data-tab="appointments" onclick="switchTab('appointments', this)">المواعيد</button>
+    <button data-tab="labor" onclick="switchTab('labor', this)">المصنعية</button>
+    <button data-tab="materials" onclick="switchTab('materials', this)">الخامات</button>
+    <button data-tab="history" onclick="switchTab('history', this)">السجل</button>
+    <button data-tab="settings" onclick="switchTab('settings', this)">الإعدادات</button>
+  </nav>
 
   <script>
-    function addRow() {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td><input type="text" placeholder="اسم الخامة أو المصنعية"></td>
-        <td><input type="number" value="1" min="0" oninput="calc()"></td>
-        <td><input type="number" value="0" min="0" oninput="calc()"></td>
-        <td class="line-total">0</td>
-      `;
-      document.getElementById('rows').appendChild(tr);
-      calc();
+    const DB_KEY = 'elashry_plumbing_v1';
+    const defaultCatalog = [
+      { name: 'مواسير تأسيس (أخضر بخط برتقالي)', price: 500 },
+      { name: 'مصنعية تأسيس حمام ومطبخ', price: 3500 },
+      { name: 'تركيب طقم صحي وخلاطات', price: 1500 },
+      { name: 'محبس زاوية نحاس', price: 180 },
+      { name: 'سخان كهرباء - صيانة وتركيب', price: 600 }
+    ];
+
+    let state = JSON.parse(localStorage.getItem(DB_KEY) || 'null') || {
+      settings: { bizName: 'العشري سباك محترف', bizPhone: '' },
+      catalog: defaultCatalog,
+      appointments: [],
+      invoices: [],
+      draft: { customer: '', phone: '', paid: 0, labor: [], materials: [] }
+    };
+
+    function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(state)); }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderAll();
     }
 
-    function calc() {
-      let total = 0;
-      document.querySelectorAll('#rows tr').forEach((tr) => {
-        const inputs = tr.querySelectorAll('input');
-        const qty = parseFloat(inputs[1]?.value || 0);
-        const price = parseFloat(inputs[2]?.value || 0);
-        const sum = qty * price;
-        tr.querySelector('.line-total').textContent = sum.toLocaleString('ar-EG');
-        total += sum;
-      });
-      document.getElementById('grand-total').textContent = total.toLocaleString('ar-EG');
+    function syncInvoiceMeta() {
+      state.draft.customer = document.getElementById('invCustomer').value;
+      state.draft.phone = document.getElementById('invPhone').value;
+      saveDB();
     }
 
-    calc();
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
+    function applyCatalogPrice(type) {
+      const inputId = type === 'labor' ? 'laborItem' : 'matItem';
+      const priceId = type === 'labor' ? 'laborPrice' : 'matPrice';
+      const val = document.getElementById(inputId).value.trim();
+      const found = state.catalog.find(c => c.name === val);
+      if (found) document.getElementById(priceId).value = found.price;
     }
-  </script>
-</body>
-</html>
+
+    function addLine(type) {
+      const isLabor = type === 'labor';
+      const name = document.getElementById(isLabor ? 'laborItem' : 'matItem').value.trim();
+      const qty = Number(document.getElementById(isLabor ? 'laborQty' : 'matQty').value) || 1;
+      const price = Number(document.getElementById(isLabor ? 'laborPrice' : 'matPrice').value) || 0;
+      if (!name) return alert('اختر أو اكتب الصنف أولاً');
+      (isLabor ? state.draft.labor : state.draft.materials).push({ name, qty, price });
+      document.getElementById(isLabor ? 'laborItem' : 'matItem').value = '';
+      document.getElementById(isLabor ? 'laborPrice' : 'matPrice').value = '';
+      saveDB();
+      renderAll();
+    }
+
+    function removeLine(type, idx) {
+      (type === 'labor' ? state.draft.labor : state.draft.materials).splice(idx, 1);
+      saveDB();
+      renderAll();
+    }
+
+    function recalcAll() {
+      state.draft.paid = Number(document.getElementById('invPaid').value) || 0;
+      const laborSum = state.draft.labor.reduce((s, i) => s + i.qty * i.price, 0);
+      const matSum = state.draft.materials.reduce((s, i) => s + i.qty * i.price, 0);
+      const total = laborSum + matSum;
+      const due = Math.max(0, total - state.draft.
