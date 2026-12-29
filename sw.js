@@ -1,4 +1,4 @@
-const CACHE_NAME = 'elashry-plumbing-v8';
+const CACHE_NAME = 'elashry-plumbing-v9';
 const ASSETS = [
   './',
   './index.html',
