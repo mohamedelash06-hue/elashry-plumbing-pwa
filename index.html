@@ -1,4 +1,4 @@
-here<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -21,8 +21,21 @@ here<!DOCTYPE html>
       --border: #b6cde8;
       --text: #072252;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    html, body { margin: 0; min-height: 100dvh; width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
+
+    /* ملء الشاشة بالكامل بدون فراغ في الأسفل */
+    html, body {
+      margin: 0;
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+    }
 
     /* بانر الهوية العلوي */
     .top-banner {
@@ -90,47 +103,22 @@ here<!DOCTYPE html>
     }
     .ribbon-btn.active { border-color: var(--blue-700); background: #e3f0ff; }
 
-    /* هيكل التطبيق */
-    .app-shell {
-      display: grid;
-      grid-template-columns: 235px 1fr;
-      gap: 14px;
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 14px 12px 84px;
+    /* إخفاء القائمة الجانبية دائماً وجعل المحتوى يملأ الشاشة */
+    .sidebar {
+      display: none !important;
     }
-    @media (max-width: 900px) {
-      .app-shell { grid-template-columns: 1fr; }
-      .sidebar, .ribbon { display: none; }
+    .app-shell {
+      flex: 1 0 auto;
+      display: block !important;
+      width: 100%;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 12px 12px 24px !important;
     }
 
-    .sidebar {
-      background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-950) 100%);
-      color: #fff;
-      border-radius: 20px;
-      padding: 14px 10px;
-      border: 2px solid var(--blue-500);
-      height: fit-content;
-      position: sticky;
-      top: 12px;
+    @media (max-width: 900px) {
+      .ribbon { display: none; }
     }
-    .avatar-box { text-align: center; margin-bottom: 12px; }
-    .avatar-circle {
-      width: 78px; height: 78px; margin: 0 auto 6px; border-radius: 50%;
-      background: #e3f0ff; border: 3px solid var(--gold); display: grid; place-items: center; font-size: 2.4rem;
-    }
-    .side-nav { display: flex; flex-direction: column; gap: 5px; }
-    .side-btn {
-      background: rgba(255,255,255,0.06);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 12px;
-      text-align: right;
-      padding: 10px 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .side-btn.active { background: var(--blue-500); border-color: var(--gold); }
 
     .section { display: none; }
     .section.active { display: block; }
@@ -138,11 +126,10 @@ here<!DOCTYPE html>
     /* كروت الإحصاء */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
       margin-bottom: 14px;
     }
-    @media (max-width: 1050px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
     .kpi {
       background: #fff;
       border: 2px solid var(--border);
@@ -156,8 +143,14 @@ here<!DOCTYPE html>
     .kpi-val { font-size: 1.35rem; font-weight: 900; margin-top: 4px; }
 
     /* شبكة لوحة المعلومات */
-    .dash-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; }
-    @media (max-width: 900px) { .dash-grid { grid-template-columns: 1fr; } }
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 1024px) {
+      .dash-grid { grid-template-columns: 1.25fr 1fr; }
+    }
 
     .panel {
       background: var(--surface);
@@ -174,10 +167,11 @@ here<!DOCTYPE html>
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .panel-body { padding: 12px; }
 
-    /* رسم بياني عمودي بسيط */
+    /* رسم بياني عمودي */
     .bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: end; height: 185px; padding-top: 24px; }
     .bar-col { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
     .bar-fill { width: 70%; min-height: 14px; border-radius: 10px 10px 0 0; transition: height 0.25s; }
@@ -202,22 +196,25 @@ here<!DOCTYPE html>
     .btn-warn { background: #d97706; color: #fff; border: none; cursor: pointer; }
     .btn-danger { background: var(--red); color: #fff; border: none; cursor: pointer; }
 
+    /* القائمة المنسدلة التفاعلية للبحث */
     .combo-wrap { position: relative; }
     .combo-list {
       position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 80;
-      max-height: 220px; overflow-y: auto; background: #fff; border: 2px solid var(--blue-700);
+      max-height: 240px; overflow-y: auto; background: #fff; border: 2px solid var(--blue-700);
       border-radius: 12px; display: none; box-shadow: 0 10px 20px rgba(0,0,0,0.18);
     }
     .combo-list.open { display: block; }
     .combo-item {
       border: none; border-bottom: 1px solid #e2ecf8; border-radius: 0; text-align: right;
-      display: flex; justify-content: space-between; gap: 8px; padding: 9px 11px; cursor: pointer;
+      display: flex; justify-content: space-between; gap: 8px; padding: 10px 11px; cursor: pointer;
     }
+    .combo-item:last-child { border-bottom: none; }
+    .combo-item:hover, .combo-item:active { background: #e8f1fc; }
 
-    .tbl-wrap { overflow-x: auto; }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.88rem; }
-    th { background: #dce9f8; color: var(--navy-900); padding: 8px 6px; border: 1px solid var(--border); }
-    td { padding: 7px 6px; border: 1px solid #dbe7f5; text-align: center; font-weight: 800; }
+    th { background: #dce9f8; color: var(--navy-900); padding: 8px 6px; border: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 7px 6px; border: 1px solid #dbe7f5; text-align: center; font-weight: 800; white-space: nowrap; }
     td.name-col { text-align: right; white-space: normal; min-width: 150px; }
 
     .summary-box { display: grid; gap: 7px; margin: 12px 0; }
@@ -226,18 +223,29 @@ here<!DOCTYPE html>
     .sum-green { background: #dcfce7; border: 1.5px solid #22c55e; color: #14532d; }
     .sum-red { background: #fee2e2; border: 1.5px solid #ef4444; color: #991b1b; }
 
-    /* شريط سفلي للموبايل والحالة */
+    /* الشريط السفلي بدون ترك فراغ في الأسفل */
     .status-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-      background: var(--navy-950); color: #fff; border-top: 3px solid var(--gold);
+      position: sticky;
+      bottom: 0;
+      margin-top: auto;
+      width: 100%;
+      z-index: 60;
+      background: var(--navy-950);
+      color: #fff;
+      border-top: 3px solid var(--gold);
       padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
     }
     .mobile-nav { display: none; gap: 6px; }
     @media (max-width: 900px) {
       .status-bar .desktop-only { display: none; }
       .mobile-nav { display: flex; width: 100%; justify-content: space-around; }
-      .mobile-nav button { padding: 7px 6px; font-size: 0.8rem; }
+      .mobile-nav button { padding: 7px 6px; font-size: 0.82rem; }
     }
 
     #printArea { display: none; }
@@ -278,21 +286,6 @@ here<!DOCTYPE html>
   </div>
 
   <div class="app-shell">
-    <aside class="sidebar">
-      <div class="avatar-box">
-        <div class="avatar-circle">🧑‍🔧</div>
-        <div style="font-weight:900;color:var(--gold);font-size:1.1rem" id="sideName">العشري للسباكة</div>
-      </div>
-      <div class="side-nav">
-        <button type="button" class="side-btn active" data-go="dashboard">🏠 الرئيسية</button>
-        <button type="button" class="side-btn" data-go="appointments">📅 مواعيد العملاء</button>
-        <button type="button" class="side-btn" data-go="labor">🔧 فاتورة المصنعية</button>
-        <button type="button" class="side-btn" data-go="materials">🛢️ فاتورة الخامات</button>
-        <button type="button" class="side-btn" data-go="history">📋 السجل</button>
-        <button type="button" class="side-btn" data-go="settings">⚙️ الإعدادات والكتالوج</button>
-      </div>
-    </aside>
-
     <main>
       <!-- لوحة التحكم الرئيسية -->
       <section id="dashboard" class="section active">
@@ -393,336 +386,4 @@ here<!DOCTYPE html>
               <div><label>سعر الوحدة</label><input id="laborPrice" type="number" min="0" value="0" /></div>
               <div><label>إجمالي البند</label><input id="laborPreview" readonly value="0" /></div>
             </div>
-            <button type="button" class="btn-primary" id="addLaborBtn">+ إضافة بند مصنعية</button>
-            <div class="tbl-wrap" style="margin-top:12px">
-              <table><thead><tr><th>م</th><th>البيان</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th><th>حذف</th></tr></thead><tbody id="laborBody"></tbody></table>
-            </div>
-            <div class="summary-box">
-              <div class="sum-row sum-blue"><span>إجمالي المصنعية</span><strong id="laborSum">0</strong></div>
-              <div class="sum-row sum-green"><span>المدفوع</span><strong id="laborPaid">0</strong></div>
-              <div class="sum-row sum-red"><span>المتبقي</span><strong id="laborDue">0</strong></div>
-            </div>
-            <div class="row-2">
-              <button type="button" class="btn-warn" onclick="clearDraft()">✖️ إلغاء</button>
-              <button type="button" class="btn-success" onclick="saveInvoice('مصنعية')">💾 حفظ في السجل</button>
-              <button type="button" class="btn-primary" onclick="printInvoice()">🖨️ طباعة</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- فاتورة الخامات -->
-      <section id="materials" class="section">
-        <div class="panel">
-          <div class="panel-head"><span>🛢️ فاتورة الخامات (إيجيك 2026)</span></div>
-          <div class="panel-body">
-            <div class="row-2">
-              <div><label>اسم العميل</label><input id="matCustomer" placeholder="أحمد محمد علي" /></div>
-              <div class="combo-wrap">
-                <label>الصنف</label>
-                <input id="matItem" autocomplete="off" placeholder="ابحث: كوع، محبس، مواسير..." />
-                <div class="combo-list" id="matCombo"></div>
-              </div>
-              <div><label>الكمية</label><input id="matQty" type="number" min="1" value="1" /></div>
-              <div><label>سعر الوحدة</label><input id="matPrice" type="number" min="0" value="0" /></div>
-            </div>
-            <button type="button" class="btn-primary" id="addMatBtn">+ إضافة صنف خامات</button>
-            <div class="tbl-wrap" style="margin-top:12px">
-              <table><thead><tr><th>م</th><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th><th>حذف</th></tr></thead><tbody id="matBody"></tbody></table>
-            </div>
-            <div class="summary-box">
-              <div class="sum-row sum-blue"><span>إجمالي الخامات</span><strong id="matSum">0</strong></div>
-              <div class="sum-row sum-green"><span>المدفوع</span><strong id="matPaid">0</strong></div>
-              <div class="sum-row sum-red"><span>المتبقي</span><strong id="matDue">0</strong></div>
-            </div>
-            <div class="row-2">
-              <button type="button" class="btn-warn" onclick="clearDraft()">✖️ إلغاء</button>
-              <button type="button" class="btn-success" onclick="saveInvoice('خامات')">💾 حفظ في السجل</button>
-              <button type="button" class="btn-primary" onclick="printInvoice()">🖨️ طباعة</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- السجل -->
-      <section id="history" class="section">
-        <div class="panel">
-          <div class="panel-head"><span>📋 سجل الفواتير</span><button type="button" class="btn-danger" style="width:auto;padding:4px 10px" onclick="clearHistory()">مسح السجل</button></div>
-          <div class="panel-body tbl-wrap">
-            <table><thead><tr><th>م</th><th>النوع</th><th>العميل</th><th>التاريخ</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th></tr></thead><tbody id="histBody"></tbody></table>
-          </div>
-        </div>
-      </section>
-
-      <!-- الإعدادات والكتالوج -->
-      <section id="settings" class="section">
-        <div class="panel">
-          <div class="panel-head"><span>⚙️ إعدادات النشاط وكتالوج إيجيك 2026</span></div>
-          <div class="panel-body">
-            <div class="row-2">
-              <div><label>اسم النشاط</label><input id="bizName" /></div>
-              <div><label>رقم الهاتف</label><input id="bizPhone" /></div>
-            </div>
-            <button type="button" class="btn-success" onclick="saveSettings()">💾 حفظ الإعدادات</button>
-            <hr style="margin:14px 0;border:none;border-top:1px solid var(--border)" />
-            <div class="row-2">
-              <div><label>إضافة صنف للكتالوج</label><input id="catName" placeholder="مثال: كوع لحام 25 مم" /></div>
-              <div><label>السعر (ج.م)</label><input id="catPrice" type="number" step="0.25" min="0" /></div>
-            </div>
-            <div class="row-2">
-              <button type="button" class="btn-primary" onclick="addCatalog()">+ إضافة للكتالوج</button>
-              <button type="button" class="btn-warn" onclick="resetCatalog()">🔄 استعادة إيجيك 2026</button>
-            </div>
-            <div class="tbl-wrap" style="margin-top:10px;max-height:280px;overflow-y:auto">
-              <table><thead><tr><th>الصنف</th><th>السعر</th><th>حذف</th></tr></thead><tbody id="catBody"></tbody></table>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <div id="printArea"></div>
-
-  <footer class="status-bar">
-    <span class="desktop-only">Version 1.0 • 🟢 جاهز للاستخدام</span>
-    <span class="desktop-only" id="footPhone">📞 01126279723</span>
-    <div class="mobile-nav">
-      <button type="button" data-go="dashboard">🏠</button>
-      <button type="button" data-go="appointments">📅</button>
-      <button type="button" data-go="labor">🔧</button>
-      <button type="button" data-go="materials">🛢️</button>
-      <button type="button" data-go="settings">⚙️</button>
-    </div>
-  </footer>
-
-  <script>
-    const DB_KEY = 'elashry_plumbing_egic_2026_v3';
-    const defaultCatalog = [
-      { name: 'مواسير ألومنيوم أسود 20 مم 4م PPR PN20 (EGIC BR)', price: 66 },
-      { name: 'مواسير ألومنيوم أسود 25 مم 4م PPR PN20 (EGIC BR)', price: 99 },
-      { name: 'مواسير فايبر أسود 50 مم PPR PN16 (EGIC BR)', price: 289.5 },
-      { name: 'جلبة لحام 20 مم (EGIC BR)', price: 14.5 },
-      { name: 'كوع بسن داخلي 20 × 1/2" (EGIC BR)', price: 98.25 },
-      { name: 'كوع بسن داخلي 25 × 1/2" (EGIC BR)', price: 113.25 },
-      { name: 'محبس دفن كامل 20 مم (EGIC BR)', price: 560.25 },
-      { name: 'محبس دفن كامل 25 مم (EGIC BR)', price: 576.75 },
-      { name: 'محبس بلية 2 لاكور 25 مم (EGIC BR)', price: 542 },
-      { name: 'مصنعية تأسيس حمام ومطبخ', price: 3500 },
-      { name: 'مصنعية تركيب سخان مياه', price: 550 },
-      { name: 'مصنعية تركيب خلاط مطبخ / حوض', price: 350 }
-    ];
-
-    let state;
-    try { state = JSON.parse(localStorage.getItem(DB_KEY) || 'null'); } catch { state = null; }
-    if (!state) {
-      state = {
-        settings: { bizName: 'العشري للسباكة', phone: '01126279723' },
-        catalog: [...defaultCatalog],
-        appointments: [
-          { id: 1, name: 'أحمد محمد علي', phone: '01012345678', date: '2026-12-27', note: 'تركيب سخان' },
-          { id: 2, name: 'خالد محمود', phone: '01198765432', date: '2026-12-29', note: 'تجديد مواسير' }
-        ],
-        invoices: [
-          { id: 1, kind: 'مصنعية', customer: 'أحمد محمد علي', date: '2026-12-27', total: 1500, paid: 1000 },
-          { id: 2, kind: 'خامات', customer: 'خالد محمود', date: '2026-12-26', total: 590, paid: 590 }
-        ],
-        draft: { customer: '', paid: 0, labor: [], materials: [] }
-      };
-    }
-
-    const saveDB = () => { try { localStorage.setItem(DB_KEY, JSON.stringify(state)); } catch {} };
-    const esc = (s) => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-
-    function goSection(id) {
-      document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === id));
-      document.querySelectorAll('[data-go]').forEach(b => b.classList.toggle('active', b.dataset.go === id));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      render();
-    }
-
-    document.addEventListener('click', (e) => {
-      const go = e.target.closest('[data-go]');
-      if (go) goSection(go.dataset.go);
-      if (!e.target.closest('.combo-wrap')) document.querySelectorAll('.combo-list.open').forEach(el => el.classList.remove('open'));
-    });
-
-    function bindCombo(inputId, listId, priceId, isLabor) {
-      const input = document.getElementById(inputId);
-      const list = document.getElementById(listId);
-      const show = () => {
-        const q = input.value.trim().toLowerCase();
-        const items = state.catalog.filter(c => !q || c.name.toLowerCase().includes(q)).slice(0, 30);
-        list.innerHTML = items.length
-          ? items.map(c => `<button type="button" class="combo-item" data-n="${esc(c.name)}" data-p="${c.price}"><span>${esc(c.name)}</span><strong>${Number(c.price).toLocaleString()}</strong></button>`).join('')
-          : '<div class="combo-item">لا توجد نتائج</div>';
-        list.classList.add('open');
-      };
-      input.addEventListener('focus', show);
-      input.addEventListener('input', () => { show(); if (isLabor) calcPreview(); });
-      list.addEventListener('click', (e) => {
-        const btn = e.target.closest('.combo-item[data-n]');
-        if (!btn) return;
-        input.value = btn.dataset.n;
-        document.getElementById(priceId).value = btn.dataset.p;
-        list.classList.remove('open');
-        if (isLabor) calcPreview();
-      });
-    }
-
-    function calcPreview() {
-      const q = Number(document.getElementById('laborQty').value) || 0;
-      const p = Number(document.getElementById('laborPrice').value) || 0;
-      document.getElementById('laborPreview').value = (q * p).toLocaleString();
-    }
-
-    function addLine(type) {
-      const isL = type === 'labor';
-      const name = document.getElementById(isL ? 'laborItem' : 'matItem').value.trim();
-      const qty = Number(document.getElementById(isL ? 'laborQty' : 'matQty').value) || 1;
-      const price = Number(document.getElementById(isL ? 'laborPrice' : 'matPrice').value) || 0;
-      if (!name) return alert('اختر أو اكتب الصنف أولاً');
-      (isL ? state.draft.labor : state.draft.materials).push({ name, qty, price });
-      document.getElementById(isL ? 'laborItem' : 'matItem').value = '';
-      document.getElementById(isL ? 'laborPrice' : 'matPrice').value = 0;
-      saveDB(); render();
-    }
-
-    function delLine(type, i) {
-      (type === 'labor' ? state.draft.labor : state.draft.materials).splice(i, 1);
-      saveDB(); render();
-    }
-
-    function clearDraft() {
-      state.draft = { customer: '', paid: 0, labor: [], materials: [] };
-      saveDB(); render();
-    }
-
-    function saveInvoice(kind) {
-      const lSum = state.draft.labor.reduce((s, x) => s + x.qty * x.price, 0);
-      const mSum = state.draft.materials.reduce((s, x) => s + x.qty * x.price, 0);
-      const total = lSum + mSum;
-      if (!total) return alert('أضف بنوداً أولاً');
-      const paid = Number(document.getElementById('invPaid').value) || 0;
-      state.invoices.unshift({
-        id: Date.now(), kind,
-        customer: document.getElementById('invCustomer').value.trim() || document.getElementById('matCustomer').value.trim() || 'عميل نقدي',
-        date: new Date().toISOString().slice(0, 10),
-        total, paid
-      });
-      saveDB(); alert('تم حفظ الفاتورة في السجل'); render();
-    }
-
-    function printInvoice() {
-      const lSum = state.draft.labor.reduce((s, x) => s + x.qty * x.price, 0);
-      const mSum = state.draft.materials.reduce((s, x) => s + x.qty * x.price, 0);
-      const paid = Number(document.getElementById('invPaid').value) || 0;
-      const rows = (arr) => arr.map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${x.qty*x.price}</td></tr>`).join('') || '<tr><td colspan="5">لا توجد بنود</td></tr>';
-      document.getElementById('printArea').innerHTML = `
-        <h2>${esc(state.settings.bizName)}</h2>
-        <h3>المصنعية</h3><table border="1" width="100%" cellspacing="0" cellpadding="6">${rows(state.draft.labor)}</table>
-        <h3>الخامات</h3><table border="1" width="100%" cellspacing="0" cellpadding="6">${rows(state.draft.materials)}</table>
-        <p>الإجمالي: ${(lSum+mSum).toLocaleString()} | المدفوع: ${paid.toLocaleString()} | المتبقي: ${Math.max(0, lSum+mSum-paid).toLocaleString()}</p>
-      `;
-      window.print();
-    }
-
-    function addAppt() {
-      const name = document.getElementById('apptName').value.trim();
-      const date = document.getElementById('apptDate').value;
-      if (!name || !date) return alert('أدخل اسم العميل والتاريخ');
-      state.appointments.unshift({
-        id: Date.now(), name,
-        phone: document.getElementById('apptPhone').value.trim(),
-        date, note: document.getElementById('apptNote').value.trim()
-      });
-      ['apptName','apptPhone','apptDate','apptNote'].forEach(id => document.getElementById(id).value = '');
-      saveDB(); render();
-    }
-
-    function delAppt(i) { state.appointments.splice(i, 1); saveDB(); render(); }
-    function saveSettings() {
-      state.settings.bizName = document.getElementById('bizName').value.trim() || 'العشري للسباكة';
-      state.settings.phone = document.getElementById('bizPhone').value.trim() || '01126279723';
-      saveDB(); render(); alert('تم حفظ الإعدادات');
-    }
-    function addCatalog() {
-      const name = document.getElementById('catName').value.trim();
-      const price = Number(document.getElementById('catPrice').value) || 0;
-      if (!name) return;
-      state.catalog.unshift({ name, price });
-      document.getElementById('catName').value = ''; document.getElementById('catPrice').value = '';
-      saveDB(); render();
-    }
-    function delCatalog(i) { state.catalog.splice(i, 1); saveDB(); render(); }
-    function resetCatalog() { state.catalog = [...defaultCatalog]; saveDB(); render(); }
-    function clearHistory() { if (confirm('مسح سجل الفواتير؟')) { state.invoices = []; saveDB(); render(); } }
-
-    function render() {
-      const now = new Date();
-      document.getElementById('kpiDate').textContent = now.toISOString().slice(0, 10);
-      document.getElementById('hdrName').textContent = state.settings.bizName;
-      document.getElementById('sideName').textContent = state.settings.bizName;
-      document.getElementById('bizName').value = state.settings.bizName;
-      document.getElementById('bizPhone').value = state.settings.phone;
-      document.getElementById('footPhone').textContent = `📞 ${state.settings.phone}`;
-
-      const totalAll = state.invoices.reduce((s, x) => s + x.total, 0);
-      const paidAll = state.invoices.reduce((s, x) => s + x.paid, 0);
-      const dueAll = Math.max(0, totalAll - paidAll);
-      document.getElementById('kpiInvCount').textContent = state.invoices.length;
-      document.getElementById('kpiApptCount').textContent = state.appointments.length;
-      document.getElementById('kpiDue').textContent = dueAll.toLocaleString();
-      document.getElementById('kpiPaid').textContent = paidAll.toLocaleString();
-      document.getElementById('sumTotalAll').textContent = totalAll.toLocaleString();
-      document.getElementById('sumPaidAll').textContent = paidAll.toLocaleString();
-      document.getElementById('sumDueAll').textContent = dueAll.toLocaleString();
-
-      const maxB = Math.max(paidAll, dueAll, state.invoices.length * 300, state.appointments.length * 300, 1);
-      const setBar = (id, tId, val) => {
-        document.getElementById(id).style.height = `${Math.max(10, Math.round((val / maxB) * 140))}px`;
-        document.getElementById(tId).textContent = val.toLocaleString();
-      };
-      setBar('bPaid', 'bPaidTxt', paidAll);
-      setBar('bDue', 'bDueTxt', dueAll);
-      setBar('bInv', 'bInvTxt', state.invoices.length);
-      setBar('bAppt', 'bApptTxt', state.appointments.length);
-
-      document.getElementById('dashApptsBody').innerHTML = state.appointments.slice(0, 4).map((a, i) => `<tr><td>${i+1}</td><td>${esc(a.name)}</td><td>${esc(a.phone)}</td><td>${esc(a.date)}</td><td>${esc(a.note)}</td></tr>`).join('') || '<tr><td colspan="5">لا توجد مواعيد</td></tr>';
-      document.getElementById('dashInvBody').innerHTML = state.invoices.slice(0, 4).map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.kind)}</td><td>${esc(x.date)}</td><td>${Number(x.total).toLocaleString()}</td></tr>`).join('') || '<tr><td colspan="4">لا توجد فواتير</td></tr>';
-
-      document.getElementById('apptBody').innerHTML = state.appointments.map((a, i) => `<tr><td>${i+1}</td><td>${esc(a.name)}</td><td>${esc(a.phone)}</td><td>${esc(a.date)}</td><td>${esc(a.note)}</td><td><button type="button" class="btn-danger" style="width:auto;padding:4px 9px" onclick="delAppt(${i})">🗑️</button></td></tr>`).join('');
-
-      const lSum = state.draft.labor.reduce((s, x) => s + x.qty * x.price, 0);
-      const mSum = state.draft.materials.reduce((s, x) => s + x.qty * x.price, 0);
-      const paid = Number(document.getElementById('invPaid').value) || 0;
-      const due = Math.max(0, lSum + mSum - paid);
-
-      document.getElementById('laborBody').innerHTML = state.draft.labor.map((x, i) => `<tr><td>${i+1}</td><td class="name-col">${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${x.qty*x.price}</td><td><button type="button" class="btn-danger" style="width:auto;padding:4px 9px" onclick="delLine('labor',${i})">🗑️</button></td></tr>`).join('');
-      document.getElementById('matBody').innerHTML = state.draft.materials.map((x, i) => `<tr><td>${i+1}</td><td class="name-col">${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${x.qty*x.price}</td><td><button type="button" class="btn-danger" style="width:auto;padding:4px 9px" onclick="delLine('mat',${i})">🗑️</button></td></tr>`).join('');
-
-      ['labor','mat'].forEach(p => {
-        document.getElementById(`${p}Sum`).textContent = (p === 'labor' ? lSum : mSum).toLocaleString();
-        document.getElementById(`${p}Paid`).textContent = paid.toLocaleString();
-        document.getElementById(`${p}Due`).textContent = due.toLocaleString();
-      });
-
-      document.getElementById('histBody').innerHTML = state.invoices.map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.kind)}</td><td>${esc(x.customer)}</td><td>${esc(x.date)}</td><td>${x.total.toLocaleString()}</td><td>${x.paid.toLocaleString()}</td><td>${Math.max(0,x.total-x.paid).toLocaleString()}</td></tr>`).join('');
-      document.getElementById('catBody').innerHTML = state.catalog.map((c, i) => `<tr><td class="name-col">${esc(c.name)}</td><td>${Number(c.price).toLocaleString()}</td><td><button type="button" class="btn-danger" style="width:auto;padding:4px 9px" onclick="delCatalog(${i})">🗑️</button></td></tr>`).join('');
-      calcPreview();
-    }
-
-    document.getElementById('addApptBtn').addEventListener('click', addAppt);
-    document.getElementById('addLaborBtn').addEventListener('click', () => addLine('labor'));
-    document.getElementById('addMatBtn').addEventListener('click', () => addLine('mat'));
-    document.getElementById('invPaid').addEventListener('input', render);
-    document.getElementById('laborQty').addEventListener('input', calcPreview);
-    document.getElementById('laborPrice').addEventListener('input', calcPreview);
-    bindCombo('laborItem', 'laborCombo', 'laborPrice', true);
-    bindCombo('matItem', 'matCombo', 'matPrice', false);
-
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-    render();
-  </script>
-</body>
-</html>
+            <button type="button" class="btn-primary" id="addLabor
