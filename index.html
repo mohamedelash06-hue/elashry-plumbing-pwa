@@ -27,7 +27,6 @@
     html, body { margin: 0; min-height: 100dvh; width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); }
     body { display: flex; flex-direction: column; }
 
-    /* بانر مصغّر بدون نص الكتالوج */
     .top-banner {
       background: linear-gradient(90deg, var(--navy-950) 0%, var(--blue-700) 55%, var(--navy-900) 100%);
       color: #fff;
@@ -41,7 +40,6 @@
     .banner-title { margin: 0; font-size: 1.05rem; font-weight: 900; color: var(--gold); line-height: 1.2; }
     .banner-tag { font-size: 0.75rem; font-weight: 800; color: var(--gold); white-space: nowrap; }
 
-    /* شريط الأقسام في الأعلى */
     .top-nav {
       position: sticky;
       top: 0;
@@ -115,7 +113,7 @@
     .combo-item:last-child { border-bottom: none; }
 
     .tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.84rem; }
+    table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.84rem; }
     th { background: #e3effc; color: var(--navy-900); padding: 7px 6px; border: 1px solid var(--border); white-space: nowrap; }
     td { padding: 7px 6px; border: 1px solid #dbe7f5; text-align: center; font-weight: 800; white-space: nowrap; }
     td.name-col { text-align: right; white-space: normal; min-width: 150px; }
@@ -242,10 +240,14 @@
               </div>
               <div><label>الكمية</label><input id="matQty" type="number" min="1" value="1" /></div>
               <div><label>سعر الوحدة</label><input id="matPrice" type="number" min="0" step="0.25" value="0" /></div>
+              <div><label>نسبة الخصم (%)</label><input id="matDisc" type="number" min="0" max="100" step="0.5" value="0" /></div>
             </div>
             <button type="button" class="btn btn-blue" id="addMatBtn">+ إضافة صنف خامات</button>
             <div class="tbl-wrap" style="margin-top:10px">
-              <table><thead><tr><th>م</th><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th><th>حذف</th></tr></thead><tbody id="matBody"></tbody></table>
+              <table>
+                <thead><tr><th>م</th><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الخصم %</th><th>الإجمالي</th><th>حذف</th></tr></thead>
+                <tbody id="matBody"></tbody>
+              </table>
             </div>
             <div class="sum-box">
               <div class="sum-row s-b"><span>إجمالي الخامات</span><strong id="matSum">0</strong></div>
@@ -296,20 +298,313 @@
   <div id="printArea"></div>
 
   <script>
-    const DB_KEY = 'elashry_plumbing_egic_2026_v3';
+    const DB_KEY = 'elashry_plumbing_egic_2026_v4';
     const defaultCatalog = [
-      { name: 'مواسير ألومنيوم أسود 20 مم 4م PPR PN20 (EGIC BR)', price: 66 },
-      { name: 'مواسير ألومنيوم أسود 25 مم 4م PPR PN20 (EGIC BR)', price: 99 },
-      { name: 'مواسير فايبر أسود 50 مم PPR PN16 (EGIC BR)', price: 289.5 },
-      { name: 'جلبة لحام 20 مم (EGIC BR)', price: 14.5 },
-      { name: 'كوع بسن داخلي 20 × 1/2" (EGIC BR)', price: 98.25 },
-      { name: 'كوع بسن داخلي 25 × 1/2" (EGIC BR)', price: 113.25 },
-      { name: 'محبس دفن كامل 20 مم (EGIC BR)', price: 560.25 },
-      { name: 'محبس دفن كامل 25 مم (EGIC BR)', price: 576.75 },
-      { name: 'محبس بلية 2 لاكور 25 مم (EGIC BR)', price: 542 },
-      { name: 'مصنعية تأسيس حمام ومطبخ', price: 3500 },
-      { name: 'مصنعية تركيب سخان مياه', price: 550 },
-      { name: 'مصنعية تركيب خلاط مطبخ / حوض', price: 350 }
+      // صرف ومواسير PP (إيجيك 2026-11-19)
+      { name: 'مواسير 50 مم صرف PP', price: 78.75 },
+      { name: 'مواسير 75 مم صرف PP', price: 111 },
+      { name: 'مواسير 110 مم صرف PP', price: 215.75 },
+      { name: 'مواسير 160 مم صرف PP طول 6 متر', price: 442.5 },
+      { name: 'مواسير 160 مم صرف PP طول 3 متر', price: 442.5 },
+      { name: 'مواسير برتقالي 160*5.5 مم صرف PP طول 3 متر', price: 493.75 },
+      { name: 'مواسير كيسيل 75*2.9 مم', price: 119.75 },
+      { name: 'مواسير كيسيل 110*4.1 مم', price: 240.25 },
+      { name: 'مواسير 32 مم صرف PP', price: 61.75 },
+      { name: 'مواسير 63 مم صرف PP', price: 94.75 },
+      { name: 'مواسير برتقالي 200*6.7 مم صرف PP طول 3 متر', price: 610 },
+      { name: 'مواسير برتقالي 200*6.7 مم صرف PP طول 6 متر', price: 610 },
+      { name: 'مواسير برتقالي 110*5 مم صرف PP طول 3 متر', price: 297.5 },
+      { name: 'مواسير كيسيل 50*2.4 مم PP', price: 89.5 },
+      { name: 'مواسير 110 مم * 2.7 مم كيسيل 6 متر PP', price: 215.75 },
+      // ياردات صرف PP
+      { name: 'ياردة 50 مم 75 سم pp', price: 71.25 },
+      { name: 'ياردة 63 مم 50 سم PP', price: 52.25 },
+      { name: 'ياردة 63 مم طول 1 متر PP', price: 100.75 },
+      { name: 'ياردة 75 مم 100 سم pp', price: 115.25 },
+      { name: 'ياردة 110 مم 100 سم pp', price: 234.75 },
+      { name: 'ياردة 110 مم 50 سم pp', price: 123.5 },
+      { name: 'ياردة 75 مم 50 سم pp', price: 59.5 },
+      { name: 'ياردة 50 مم 150 سم pp', price: 118.75 },
+      // أكواع صرف PP
+      { name: 'كوع 50 مم 45 PP', price: 37 },
+      { name: 'كوع 75 مم 45 PP', price: 57 },
+      { name: 'كوع 110 مم 45 PP', price: 89.25 },
+      { name: 'كوع 160 مم 45 PP', price: 197.25 },
+      { name: 'كوع 160 مم 45 PP مدفون', price: 239.25 },
+      { name: 'كوع 32 مم 45 PP', price: 27.25 },
+      { name: 'كوع مدفون 200 مم 45 PP', price: 364.5 },
+      { name: 'كوع 63 مم 45 PP', price: 52 },
+      { name: 'كوع مدفون 110 مم 45 PP', price: 120.5 },
+      { name: 'كوع 50 مم 90 PP', price: 35.5 },
+      { name: 'كوع 75 مم 90 PP', price: 72.5 },
+      { name: 'كوع 90 درجة 110 مم P.P', price: 88.75 },
+      { name: 'كوع 160 مم 90 PP', price: 210.25 },
+      { name: 'كوع 160 مم 90 PP مدفون', price: 263.75 },
+      { name: 'كوع بسن داخلي 1.5 بوصة PP', price: 36 },
+      { name: 'كوع 32 مم 87.5 PP', price: 25.25 },
+      { name: 'كوع مدفون 200 مم 87.5 PP', price: 416.75 },
+      { name: 'كوع 63 مم 87.5 PP', price: 55 },
+      { name: 'كوع مدفون 110 مم 90 PP', price: 120.5 },
+      { name: 'كوع بباب 110 مم 90 PP', price: 129.75 },
+      { name: 'كوع بباب كشف 75 مم 87.5 PP', price: 83 },
+      { name: 'كوع بباب 160 مم 90 PP', price: 272.5 },
+      { name: 'كوع 110 مم بباب زاوية 87.5 مدفون', price: 198.75 },
+      // مشتركات وصلايب صرف PP
+      { name: 'مشترك 45 50/50 PP', price: 76 },
+      { name: 'مشترك 45 50/75 PP', price: 92 },
+      { name: 'مشترك 45 75/75 PP', price: 102.25 },
+      { name: 'مشترك 45 50/110 PP', price: 133.75 },
+      { name: 'مشترك 45 75/110 PP', price: 150.5 },
+      { name: 'مشترك 45 درجة 110/110 مم P.P', price: 157.5 },
+      { name: 'مشترك 45 مدفون 110 مم P.P', price: 207.5 },
+      { name: 'مشترك 45 160/160 PP', price: 454 },
+      { name: 'مشترك 45 160/160 PP مدفون', price: 462.25 },
+      { name: 'مشترك 45 110/160 PP', price: 350.25 },
+      { name: 'مشترك 45 110/160 PP مدفون', price: 373.5 },
+      { name: 'مشترك 32 مم 45 PP', price: 56.75 },
+      { name: 'مشترك 63 مم 45 PP', price: 91.75 },
+      { name: 'مشترك مدفون 200/160 مم 45 PP', price: 560.75 },
+      { name: 'مشترك مدفون 200 مم 45 PP', price: 660.5 },
+      { name: 'مشترك 45 63/75 PP', price: 98.75 },
+      { name: 'مشترك 45 63/110 PP', price: 141.25 },
+      { name: 'مشترك 90 50/50 PP', price: 73.5 },
+      { name: 'مشترك 90 50/75 PP', price: 92.5 },
+      { name: 'مشترك 90 75/75 PP', price: 99.75 },
+      { name: 'مشترك 90 50/110 PP', price: 133.75 },
+      { name: 'مشترك 90 75/110 PP', price: 150 },
+      { name: 'مشترك 90 درجة 110/110 مم P.P', price: 156.25 },
+      { name: 'مشترك 90 160/160 PP', price: 444.25 },
+      { name: 'مشترك 90 160/160 PP مدفون', price: 451.5 },
+      { name: 'مشترك 90 110/160 PP', price: 350.25 },
+      { name: 'مشترك 90 110/160 PP مدفون', price: 386.25 },
+      { name: 'مشترك مدفون 200 مم 87.5 PP', price: 583.25 },
+      { name: 'مشترك مدفون 200/160 مم 87.5 PP', price: 495.75 },
+      { name: 'مشترك 32 مم 87.5 PP', price: 54.5 },
+      { name: 'مشترك 63 مم 87.5 PP', price: 88.25 },
+      { name: 'مشترك 90 مدفون 110 مم P.P', price: 196.5 },
+      { name: 'مشترك 90 63/110 PP', price: 142 },
+      { name: 'مشترك 90 63/75 PP', price: 94.75 },
+      { name: 'مشترك 110/75 مم زاوية 87.5 درجة مدفون', price: 185.5 },
+      { name: 'مشترك بباب 90 110/50 PP', price: 182 },
+      { name: 'مشترك بباب 90 110/110 PP', price: 212.25 },
+      { name: 'مشترك بباب كشف 75/75 مم 87.5 PP', price: 160 },
+      { name: 'مشترك بباب كشف 110/75 مم 87.5 PP', price: 165.75 },
+      { name: 'مشترك بباب 90 160/110 PP', price: 385.5 },
+      { name: 'مشترك بباب 90 160/160 PP', price: 498.25 },
+      { name: 'مشترك بباب 110 مم 87.5 درجة مدفون', price: 265.25 },
+      { name: 'مشترك بباب 110/75 مم 87.5 درجة مدفون', price: 226.75 },
+      { name: 'مشترك صليبة 75/75 مم زاوية 45 PP', price: 343.25 },
+      { name: 'مشترك صليبة 110/110 مم زاوية 45 PP', price: 400.5 },
+      { name: 'مشترك صليبة 110/75 مم 87.5 PP', price: 372.75 },
+      { name: 'مشترك صليبة 110/75 مم 45 PP', price: 376 },
+      { name: 'مشترك صليبة 75/75 مم 87.5 PP', price: 324 },
+      { name: 'مشترك صليبة 110/110 مم 87.5 PP', price: 384.25 },
+      { name: 'مشترك صليبة مدفون 110 مم زاوية 45 PP', price: 470.25 },
+      { name: 'مشترك صليبة 110 مم زاوية 87.5 درجة مدفون', price: 470.25 },
+      // جلب وطبات وأغطية ومساليب وهوايات وبيب وصفايات PP
+      { name: 'جلبة 50 مم PP', price: 43.25 },
+      { name: 'جلبة 75 مم P.P', price: 72.5 },
+      { name: 'جلبة 110 مم P.P', price: 89 },
+      { name: 'جلبة 160 مم P.P', price: 212.25 },
+      { name: 'جلبة 160 مم P.P مدفون', price: 226.5 },
+      { name: 'جلبة مدفون 200 مم PP', price: 359.75 },
+      { name: 'جلبة 32 مم PP', price: 32.75 },
+      { name: 'جلبة 63 مم PP', price: 65.25 },
+      { name: 'جلبة 110 مم P.P مدفون', price: 116 },
+      { name: 'جلبة بانيو 50 مم بسن 1.5 PP', price: 33.25 },
+      { name: 'جلبة إصلاح 110 مم طول 20 سم PP', price: 141.5 },
+      { name: 'جلبة إصلاح 160 مم طول 20 سم PP', price: 251 },
+      { name: 'جلبة إصلاح 50 مم PP', price: 49.5 },
+      { name: 'جلبة إصلاح 63 مم PP', price: 76.5 },
+      { name: 'جلبة إصلاح 75 مم PP', price: 84.5 },
+      { name: 'وصلة بباب كشف 110 مم PP', price: 230.25 },
+      { name: 'طبة 50 مم PP', price: 37.5 },
+      { name: 'طبة 75 مم PP', price: 49.25 },
+      { name: 'طبة 110 مم PP', price: 73 },
+      { name: 'طبة بيبة 160 مم PP', price: 135 },
+      { name: 'طبة 32 مم PP', price: 13.75 },
+      { name: 'طبة بيبة 63 مم PP', price: 42.75 },
+      { name: 'غطاء مواسير كيسيل 50 مم PP', price: 33 },
+      { name: 'غطاء مواسير كيسيل 75 مم PP', price: 45 },
+      { name: 'غطاء مواسير كيسيل 110 مم PP', price: 64.5 },
+      { name: 'غطاء مواسير كيسيل 160 مم PP', price: 121.5 },
+      { name: 'غطاء مواسير 32 مم PP', price: 16.25 },
+      { name: 'غطاء مواسير 63 مم PP', price: 38.5 },
+      { name: 'مسلوب 50/40 PP', price: 38.75 },
+      { name: 'مسلوب 50/75 PP', price: 64.75 },
+      { name: 'مسلوب 50/110 PP', price: 84.25 },
+      { name: 'مسلوب 75/110 PP', price: 96 },
+      { name: 'مسلوب 110/160 PP', price: 159.25 },
+      { name: 'مسلوب 110/160 PP مدفون', price: 208.75 },
+      { name: 'مسلوب لا مركزي 50 مم / 1 بوصة PP', price: 36 },
+      { name: 'مسلوب لا مركزي 50/32 مم PP', price: 36 },
+      { name: 'مسلوب لا مركزي مدفون 200/160 مم PP', price: 263 },
+      { name: 'مسلوب لا مركزي مدفون 200/110 مم PP', price: 219.5 },
+      { name: 'مسلوب 50/63 PP', price: 55 },
+      { name: 'مسلوب 75/63 PP', price: 59 },
+      { name: 'هواية 50 مم PP', price: 37.5 },
+      { name: 'هواية 75 مم PP', price: 46.25 },
+      { name: 'هواية 110 مم PP', price: 67.75 },
+      { name: 'طبة تسليك 110 مم PP', price: 104 },
+      { name: 'طبة تسليك 160 مم PP', price: 156 },
+      { name: 'طبة تسليك 75 مم PP', price: 70 },
+      { name: 'سيفون 110 مم PP', price: 263 },
+      { name: 'سيفون 110 مم بجوان مرحلتين PP برتقالي', price: 293.5 },
+      { name: 'بيبة 3 مدخل 50 م ومخرج 75 مم بجوان علوي', price: 315 },
+      { name: 'بيبة 3 مدخل 63 مخرج 75 مم', price: 359.5 },
+      { name: 'مجمع صرف مفتوح 110*75*50 مم PP برتقالي', price: 200 },
+      { name: 'مجمع صرف مغلق 110*75*50 مم برتقالي PP', price: 267 },
+      { name: 'مانع رائحة دائري', price: 212.25 },
+      { name: 'صفاية طولية 300', price: 2014 },
+      { name: 'صفاية طولية 650', price: 2456 },
+      { name: 'صفاية مربعة 107*107', price: 1237 },
+      { name: 'صفاية مربعة 150*150', price: 1448.5 },
+      { name: 'صفاية مربعة بلاطة 107*107', price: 1237 },
+      { name: 'صفاية مربعة بلاطة 150*150', price: 1448.5 },
+      { name: 'صفاية ركن بلاطة 200*200', price: 1272 },
+      { name: 'علاية بغطاء مفتوح مربعة 107 مم SLOTTED', price: 588.25 },
+      { name: 'علاية بغطاء مربعة بلاطة 107 مم TILEABLE', price: 588.25 },
+      { name: 'علاية بغطاء مفتوح مربعة 150 مم SLOTTED', price: 705.75 },
+      { name: 'علاية بغطاء مربعة بلاطة 150 مم TILEABLE', price: 705.75 },
+      { name: 'جسم بيبة بالبرقع مخرج جانبي 50 مم كيسيل', price: 648.5 },
+      { name: 'صفاية مربعة 107 مخرج من أسفل 50 مم', price: 1215.75 },
+      { name: 'صفاية مربعة 107 مخرج من أسفل 75 مم', price: 1442.25 },
+      { name: 'صفاية مربعة 150 مخرج من أسفل 50 مم', price: 1301 },
+      { name: 'صفاية مربعة 150 مخرج من أسفل 75 مم', price: 1555.75 },
+      { name: 'صفاية مربعة بلاطة 150 مخرج من أسفل 75 مم', price: 1597.75 },
+      { name: 'صفاية مربعة بلاطة 150 مخرج من أسفل 50 مم', price: 1329.25 },
+      { name: 'صفاية مربعة بلاطة 107 مخرج من أسفل 75 مم', price: 1470.75 },
+      { name: 'صفاية مربعة بلاطة 107 مخرج من أسفل 50 مم', price: 1244.25 },
+      { name: 'علاية بغطاء مفتوح مربعة 107 مم WAVES', price: 588.25 },
+      { name: 'علاية بغطاء مفتوح مربعة 107 مم DART', price: 588.25 },
+      { name: 'علاية بغطاء مفتوح مربعة 107 مم GRILL', price: 588.25 },
+      { name: 'علاية بغطاء مفتوح مربعة 107 مم STICKES', price: 588.25 },
+      { name: 'علاية بغطاء مفتوح مربعة 107 مم CRESCENT', price: 588.25 },
+      { name: 'علاية بغطاء مفتوح مربعة 150 مم CRESCENT', price: 705.75 },
+      { name: 'علاية بغطاء مفتوح مربعة 150 مم DART', price: 705.75 },
+      { name: 'علاية بغطاء مفتوح مربعة 150 مم GRILL', price: 705.75 },
+      { name: 'علاية بغطاء مفتوح مربعة 150 مم STICKES', price: 705.75 },
+      { name: 'علاية بغطاء مفتوح مربعة 150 مم WAVES', price: 705.75 },
+      { name: 'صفاية مخرج جانبي 50 مم بغطاء 107 مم STICKES', price: 1237 },
+      { name: 'صفاية مخرج جانبي 50 مم بغطاء 107 مم WAVES', price: 1237 },
+      { name: 'صفاية مخرج جانبي 50 مم بغطاء 107 مم DART', price: 1237 },
+      { name: 'صفاية مخرج جانبي 50 مم بغطاء 107 مم GRILL', price: 1237 },
+      { name: 'صفاية مخرج جانبي 50 مم بغطاء 107 مم CRESCENT', price: 1237 },
+      { name: 'صفاية مخرج جانبي 50 مم بغطاء 150 مم STICKES', price: 1448.5 },
+      { name: 'صفاية مخرج جانبي 50 مم بغطاء 150 مم WAVES', price: 1448.5 },
+      { name: 'صفاية مخرج جانبي 50 مم بغطاء 150 مم DART', price: 1448.5 },
+      { name: 'صفاية مخرج جانبي 50 مم بغطاء 150 مم GRILL', price: 1448.5 },
+      { name: 'صفاية مخرج جانبي 50 مم بغطاء 150 مم CRESCENT', price: 1448.5 },
+      // مواسير لحام PPR
+      { name: 'مواسير لحام 50 مم 4 م PPR SDR11 PN10', price: 189.75 },
+      { name: 'مواسير لحام 63 مم 4 م PPR SDR11 PN10', price: 288.75 },
+      { name: 'مواسير لحام 75 مم 4 م PPR SDR11 PN10', price: 414 },
+      { name: 'مواسير لحام 90 مم 4 م PPR SDR11 PN10', price: 566 },
+      { name: 'مواسير لحام 110 مم 4 م PPR SDR11 PN10', price: 806.25 },
+      { name: 'مواسير لحام 160 مم 4 م PPR SDR11 PN10', price: 2039 },
+      { name: 'مواسير لحام 32 مم 4 م PPR SDR11 PN10', price: 73.5 },
+      { name: 'مواسير لحام 20 مم 4 م PPR SDR6 PN20', price: 42.25 },
+      { name: 'مواسير لحام 25 مم 4 م PPR SDR6 PN20', price: 70.5 },
+      { name: 'مواسير لحام 32 مم 4 م PPR SDR6 PN20', price: 101.5 },
+      { name: 'مواسير لحام 40 مم 4 م PPR SDR6 PN20', price: 167 },
+      { name: 'مواسير لحام 50 مم 4 م PPR SDR6 PN20', price: 243 },
+      { name: 'مواسير لحام 63 مم 4 م PPR SDR6 PN20', price: 365.5 },
+      { name: 'مواسير لحام 75 مم 4 م PPR SDR6 PN20', price: 504.25 },
+      { name: 'مواسير لحام 90 مم 4 م PPR SDR6 PN20', price: 756 },
+      { name: 'مواسير لحام 110 مم 4 م PPR SDR6 PN20', price: 1071.75 },
+      { name: 'مواسير لحام 160 مم 4 م PPR SDR6 PN20', price: 3914 },
+      { name: 'مواسير لحام 20 مم 4 م PPR SDR7.4 PN16', price: 37.75 },
+      { name: 'مواسير لحام 25 مم 4 م PPR SDR7.4 PN16', price: 65 },
+      { name: 'مواسير لحام 32 مم 4 م PPR SDR7.4 PN16', price: 91 },
+      { name: 'مواسير لحام 40 مم 4 م PPR SDR7.4 PN16', price: 149.25 },
+      { name: 'مواسير لحام 50 مم 4 م PPR SDR7.4 PN16', price: 214 },
+      { name: 'مواسير لحام 63 مم 4 م PPR SDR7.4 PN16', price: 327.25 },
+      { name: 'مواسير لحام 75 مم 4 م PPR SDR7.4 PN16', price: 447.75 },
+      { name: 'مواسير لحام 90 مم 4 م PPR SDR7.4 PN16', price: 678.5 },
+      { name: 'مواسير لحام 110 مم 4 م PPR SDR7.4 PN16', price: 958 },
+      { name: 'مواسير لحام 160 مم 4 م PPR SDR7.4 PN16', price: 3272.25 },
+      { name: 'مواسير لحام 160 مم 4 م PPRCTSDR11PN16', price: 3272.25 },
+      { name: 'مواسير فايبر أسود 20 مم PPR SDR6 PN20', price: 71 },
+      { name: 'مواسير فايبر أسود 25 مم PPR SDR6 PN20', price: 107.25 },
+      // أكواع وكرنكات وتي وجلب لحام
+      { name: 'كوع لحام 45 درجة 20 مم', price: 29 },
+      { name: 'كوع لحام 45 درجة 25 مم', price: 32.75 },
+      { name: 'كوع لحام 45 درجة 32 مم', price: 48.75 },
+      { name: 'كوع لحام 45 درجة 40 مم', price: 100.75 },
+      { name: 'كوع لحام 45 درجة 50 مم', price: 171.75 },
+      { name: 'كوع لحام 45 درجة 63 مم', price: 240.75 },
+      { name: 'كوع لحام 45 درجة 75 مم', price: 291.5 },
+      { name: 'كوع لحام 45 درجة 90 مم', price: 576 },
+      { name: 'كوع لحام 45 درجة 110 مم', price: 1162.5 },
+      { name: 'كوع لحام 90 20 مم', price: 16.75 },
+      { name: 'كوع لحام 90 25 مم', price: 23.5 },
+      { name: 'كوع لحام 90 32 مم', price: 45 },
+      { name: 'كوع لحام 90 40 مم', price: 88.75 },
+      { name: 'كوع لحام 90 50 مم', price: 165.25 },
+      { name: 'كوع لحام 90 63 مم', price: 228 },
+      { name: 'كوع لحام 90 75 مم', price: 281.5 },
+      { name: 'كوع لحام 90 90 مم', price: 593.25 },
+      { name: 'كوع لحام 90 110 مم', price: 1101.75 },
+      { name: 'كوع لحام 90 160 مم', price: 2668 },
+      { name: 'كوع لحام ذكر 90 20 مم', price: 18.25 },
+      { name: 'كوع لحام ذكر 90 25 مم', price: 26.75 },
+      { name: 'كوع لحام كرنك 25 مم', price: 53.5 },
+      { name: 'كرنك لحام 20 مم', price: 27.5 },
+      { name: 'كرنك لحام 25 مم', price: 47 },
+      { name: 'تي لحام 20 مم', price: 24.5 },
+      { name: 'تي لحام 25 مم', price: 31.75 },
+      { name: 'تي لحام 32 مم', price: 57.5 },
+      { name: 'تي لحام 40 مم', price: 113.5 },
+      { name: 'تي لحام 50 مم', price: 181.75 },
+      { name: 'تي لحام 63 مم', price: 262.25 },
+      { name: 'تي لحام 75 مم', price: 413.75 },
+      { name: 'تي لحام 90 مم', price: 792.5 },
+      { name: 'تي لحام 110 مم', price: 1224.5 },
+      { name: 'تي لحام 160 مم', price: 3403.25 },
+      { name: 'تي مزدوج لحام 25 مم', price: 45.5 },
+      { name: 'صليبة لحام 25 مم', price: 97.75 },
+      { name: 'صليبة لحام 32 مم', price: 103 },
+      { name: 'تي لحام كورنر 25 مم', price: 33.25 },
+      { name: 'تي لحام مسلوب 20/25', price: 49.5 },
+      { name: 'تي لحام مسلوب 20/32', price: 76.75 },
+      { name: 'تي لحام مسلوب 25/32', price: 73.5 },
+      { name: 'تي لحام مسلوب 20/40', price: 130.5 },
+      { name: 'تي لحام مسلوب 25/40', price: 130.5 },
+      { name: 'جلبة لحام 20 مم', price: 17 },
+      { name: 'جلبة لحام 25 مم', price: 19 },
+      { name: 'جلبة لحام 32 مم', price: 32.25 },
+      { name: 'جلبة لحام 40 مم', price: 59.5 },
+      { name: 'جلبة لحام 50 مم', price: 99.75 },
+      // قطع بسن ومحابس دفن
+      { name: 'كوع بسن داخلي 20*1/2', price: 116.75 },
+      { name: 'كوع بسن داخلي 25*1/2', price: 134.5 },
+      { name: 'كوع بسن داخلي 25*3/4', price: 198 },
+      { name: 'كوع بسن داخلي 32*3/4', price: 243.25 },
+      { name: 'كوع بسن داخلي 32*1', price: 414.75 },
+      { name: 'كوع مزدوج بسن داخلي 25*1/2', price: 299.5 },
+      { name: 'كوع مزدوج 20*1/2', price: 252.5 },
+      { name: 'تي بسن داخلي 20*1/2', price: 135 },
+      { name: 'تي بسن داخلي 25*1/2', price: 178.75 },
+      { name: 'تي بسن داخلي 25*3/4', price: 257 },
+      { name: 'تي بسن داخلي 32*3/4', price: 337.25 },
+      { name: 'تي بسن داخلي 32*1', price: 477.5 },
+      { name: 'تي بسن خارجي 20*1/2', price: 161.25 },
+      { name: 'تي بسن خارجي 25*1/2', price: 206.75 },
+      { name: 'تي بسن خارجي 25*3/4', price: 278.5 },
+      { name: 'تي مزدوج سن داخلي 25 * 1/2"', price: 306.75 },
+      { name: 'تي محبس 20*3/4', price: 167.25 },
+      { name: 'تي محبس 25*3/4', price: 186.75 },
+      { name: 'تي محبس 32*3/4', price: 381.5 },
+      { name: 'واي فلتر 20*1/2 بسوكت', price: 166.5 },
+      { name: 'واي فلتر 25*3/4 بسوكت', price: 275.5 },
+      { name: 'واي فلتر 32*3/4 بسوكت', price: 343.25 },
+      { name: 'وصلة بسن خارجي 20*1/2', price: 131.5 },
+      { name: 'وصلة بسن خارجي 25*1/2', price: 180.5 },
+      { name: 'محبس دفن 20*3/4', price: 665.75 },
+      { name: 'محبس دفن 25*3/4', price: 685.25 },
+      { name: 'محبس دفن 32*3/4', price: 880 },
+      { name: 'محبس دفن Elite 20*3/4', price: 785 },
+      { name: 'محبس دفن Elite 25*3/4', price: 804.5 }
     ];
 
     let state;
@@ -317,15 +612,9 @@
     if (!state || typeof state !== 'object') {
       state = {
         settings: { bizName: 'العشري للسباكة', phone: '01126279723' },
-        catalog: [...defaultCatalog],
-        appointments: [
-          { id: 1, name: 'أحمد محمد علي', phone: '01012345678', date: '2026-12-27', note: 'تركيب سخان' },
-          { id: 2, name: 'خالد محمود', phone: '01198765432', date: '2026-12-29', note: 'تجديد مواسير' }
-        ],
-        invoices: [
-          { id: 1, kind: 'مصنعية', customer: 'أحمد محمد علي', date: '2026-12-27', total: 1500, paid: 1000 },
-          { id: 2, kind: 'خامات', customer: 'خالد محمود', date: '2026-12-26', total: 590, paid: 590 }
-        ],
+        catalog: defaultCatalog.map(x => ({ ...x })),
+        appointments: [],
+        invoices: [],
         draft: { customer: '', paid: 0, labor: [], materials: [] }
       };
     }
@@ -335,6 +624,12 @@
     const fmtDate = (d) => {
       const s = String(d ?? '').trim();
       return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : new Date().toISOString().slice(0, 10);
+    };
+    const lineTotal = (x) => {
+      const qty = Math.max(0, Number(x.qty) || 0);
+      const price = Math.max(0, Number(x.price) || 0);
+      const disc = Math.min(100, Math.max(0, Number(x.disc) || 0));
+      return qty * price * (1 - disc / 100);
     };
 
     function goSection(id) {
@@ -358,7 +653,7 @@
       const list = document.getElementById(listId);
       const openList = () => {
         const q = input.value.trim().toLowerCase();
-        const items = state.catalog.filter(c => !q || c.name.toLowerCase().includes(q)).slice(0, 30);
+        const items = state.catalog.filter(c => !q || c.name.toLowerCase().includes(q)).slice(0, 40);
         list.innerHTML = items.length
           ? items.map(c => `<button type="button" class="combo-item" data-n="${esc(c.name)}" data-p="${c.price}"><span>${esc(c.name)}</span><strong>${Number(c.price).toLocaleString()}</strong></button>`).join('')
           : '<div class="combo-item">لا توجد نتائج</div>';
@@ -396,10 +691,18 @@
       const name = document.getElementById(isL ? 'laborItem' : 'matItem').value.trim();
       const qty = Math.max(1, Number(document.getElementById(isL ? 'laborQty' : 'matQty').value) || 1);
       const price = Math.max(0, Number(document.getElementById(isL ? 'laborPrice' : 'matPrice').value) || 0);
+      const disc = isL ? 0 : Math.min(100, Math.max(0, Number(document.getElementById('matDisc').value) || 0));
       if (!name) return alert('اختر أو اكتب الصنف أولاً');
-      (isL ? state.draft.labor : state.draft.materials).push({ name, qty, price });
-      document.getElementById(isL ? 'laborItem' : 'matItem').value = '';
-      document.getElementById(isL ? 'laborPrice' : 'matPrice').value = 0;
+      if (isL) {
+        state.draft.labor.push({ name, qty, price, disc: 0 });
+        document.getElementById('laborItem').value = '';
+        document.getElementById('laborPrice').value = 0;
+      } else {
+        state.draft.materials.push({ name, qty, price, disc });
+        document.getElementById('matItem').value = '';
+        document.getElementById('matPrice').value = 0;
+        document.getElementById('matDisc').value = 0;
+      }
       saveDB(); render();
     }
 
@@ -410,12 +713,13 @@
       document.getElementById('matCustomer').value = '';
       document.getElementById('invPaid').value = 0;
       document.getElementById('matPaidInput').value = 0;
+      document.getElementById('matDisc').value = 0;
       saveDB(); render();
     }
 
     function saveInvoice(kind) {
-      const lSum = state.draft.labor.reduce((s, x) => s + x.qty * x.price, 0);
-      const mSum = state.draft.materials.reduce((s, x) => s + x.qty * x.price, 0);
+      const lSum = state.draft.labor.reduce((s, x) => s + lineTotal(x), 0);
+      const mSum = state.draft.materials.reduce((s, x) => s + lineTotal(x), 0);
       const total = lSum + mSum;
       if (!total) return alert('أضف بنوداً أولاً');
       const paid = Math.max(0, Number(state.draft.paid) || 0);
@@ -424,23 +728,24 @@
         id: Date.now(), kind, customer,
         date: new Date().toISOString().slice(0, 10),
         total, paid,
-        labor: [...state.draft.labor],
-        materials: [...state.draft.materials]
+        labor: state.draft.labor.map(x => ({ ...x })),
+        materials: state.draft.materials.map(x => ({ ...x }))
       });
       saveDB(); alert('تم حفظ الفاتورة في السجل'); render();
     }
 
     function printData(title, customer, date, labor, materials, paid) {
-      const lSum = (labor || []).reduce((s, x) => s + x.qty * x.price, 0);
-      const mSum = (materials || []).reduce((s, x) => s + x.qty * x.price, 0);
+      const lSum = (labor || []).reduce((s, x) => s + lineTotal(x), 0);
+      const mSum = (materials || []).reduce((s, x) => s + lineTotal(x), 0);
       const total = lSum + mSum;
       const due = Math.max(0, total - paid);
-      const rows = (arr) => (arr || []).map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${x.qty*x.price}</td></tr>`).join('') || '<tr><td colspan="5">لا توجد بنود</td></tr>';
+      const laborRows = (labor || []).map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${lineTotal(x).toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="5">لا توجد بنود</td></tr>';
+      const matRows = (materials || []).map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${Number(x.disc || 0)}%</td><td>${lineTotal(x).toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="6">لا توجد بنود</td></tr>';
       document.getElementById('printArea').innerHTML = `
         <h2>${esc(state.settings.bizName)} — ${esc(title)}</h2>
         <p>العميل: ${esc(customer || 'عميل نقدي')} | التاريخ: ${esc(fmtDate(date))} | الهاتف: ${esc(state.settings.phone)}</p>
-        <h3>المصنعية</h3><table border="1" width="100%" cellspacing="0" cellpadding="6">${rows(labor)}</table>
-        <h3>الخامات</h3><table border="1" width="100%" cellspacing="0" cellpadding="6">${rows(materials)}</table>
+        <h3>المصنعية</h3><table border="1" width="100%" cellspacing="0" cellpadding="6"><thead><tr><th>م</th><th>البيان</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>${laborRows}</tbody></table>
+        <h3>الخامات</h3><table border="1" width="100%" cellspacing="0" cellpadding="6"><thead><tr><th>م</th><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الخصم %</th><th>الإجمالي</th></tr></thead><tbody>${matRows}</tbody></table>
         <p>الإجمالي: ${total.toLocaleString()} | المدفوع: ${paid.toLocaleString()} | المتبقي: ${due.toLocaleString()}</p>
       `;
       window.print();
@@ -470,7 +775,7 @@
     function saveSettings() { state.settings.bizName = document.getElementById('bizName').value.trim() || 'العشري للسباكة'; state.settings.phone = document.getElementById('bizPhone').value.trim() || '01126279723'; saveDB(); render(); alert('تم الحفظ'); }
     function addCatalog() { const name = document.getElementById('catName').value.trim(); const price = Math.max(0, Number(document.getElementById('catPrice').value) || 0); if (!name) return alert('أدخل اسم الصنف'); state.catalog.unshift({ name, price }); document.getElementById('catName').value = ''; document.getElementById('catPrice').value = ''; saveDB(); render(); }
     function delCatalog(i) { state.catalog.splice(i, 1); saveDB(); render(); }
-    function resetCatalog() { state.catalog = [...defaultCatalog]; saveDB(); render(); }
+    function resetCatalog() { if (!confirm('استبدال الكتالوج بقائمة إيجيك 19-11-2026؟')) return; state.catalog = defaultCatalog.map(x => ({ ...x })); saveDB(); render(); }
     function clearHistory() { if (confirm('مسح السجل؟')) { state.invoices = []; saveDB(); render(); } }
 
     function render() {
@@ -491,14 +796,14 @@
       document.getElementById('dashInv').innerHTML = state.invoices.slice(0, 4).map((x, i) => `<tr><td>${i+1}</td><td>${esc(x.kind)}</td><td class="name-col">${esc(x.customer)}</td><td class="date-col">${esc(fmtDate(x.date))}</td><td>${Number(x.total || 0).toLocaleString()}</td></tr>`).join('') || '<tr><td colspan="5">لا توجد فواتير</td></tr>';
       document.getElementById('apptBody').innerHTML = state.appointments.map((a, i) => `<tr><td>${i+1}</td><td class="name-col">${esc(a.name)}</td><td>${esc(a.phone)}</td><td class="date-col">${esc(fmtDate(a.date))}</td><td class="name-col">${esc(a.note)}</td><td><button type="button" class="btn btn-red" style="width:auto;padding:3px 8px" onclick="delAppt(${i})">🗑️</button></td></tr>`).join('');
 
-      const lSum = state.draft.labor.reduce((s, x) => s + x.qty * x.price, 0);
-      const mSum = state.draft.materials.reduce((s, x) => s + x.qty * x.price, 0);
+      const lSum = state.draft.labor.reduce((s, x) => s + lineTotal(x), 0);
+      const mSum = state.draft.materials.reduce((s, x) => s + lineTotal(x), 0);
       const paid = Math.max(0, Number(state.draft.paid) || 0);
       document.getElementById('invPaid').value = paid;
       document.getElementById('matPaidInput').value = paid;
 
-      document.getElementById('laborBody').innerHTML = state.draft.labor.map((x, i) => `<tr><td>${i+1}</td><td class="name-col">${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${x.qty*x.price}</td><td><button type="button" class="btn btn-red" style="width:auto;padding:3px 8px" onclick="delLine('labor',${i})">🗑️</button></td></tr>`).join('');
-      document.getElementById('matBody').innerHTML = state.draft.materials.map((x, i) => `<tr><td>${i+1}</td><td class="name-col">${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${x.qty*x.price}</td><td><button type="button" class="btn btn-red" style="width:auto;padding:3px 8px" onclick="delLine('mat',${i})">🗑️</button></td></tr>`).join('');
+      document.getElementById('laborBody').innerHTML = state.draft.labor.map((x, i) => `<tr><td>${i+1}</td><td class="name-col">${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${lineTotal(x).toLocaleString()}</td><td><button type="button" class="btn btn-red" style="width:auto;padding:3px 8px" onclick="delLine('labor',${i})">🗑️</button></td></tr>`).join('');
+      document.getElementById('matBody').innerHTML = state.draft.materials.map((x, i) => `<tr><td>${i+1}</td><td class="name-col">${esc(x.name)}</td><td>${x.qty}</td><td>${x.price}</td><td>${Number(x.disc || 0)}%</td><td>${lineTotal(x).toLocaleString()}</td><td><button type="button" class="btn btn-red" style="width:auto;padding:3px 8px" onclick="delLine('mat',${i})">🗑️</button></td></tr>`).join('');
 
       document.getElementById('laborSum').textContent = lSum.toLocaleString();
       document.getElementById('laborPaid').textContent = paid.toLocaleString();
